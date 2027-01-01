@@ -40,18 +40,16 @@ const FIRST_NAMES = [
 ];
 
 const COURSES = [
-  "GATE CS Core 2027",
   "GATE CS Core 2028",
-  "GATE CS Core 2029",
-  "GATE CS Core Plus 2027",
+  "GATE CS & DA Core 2028",
   "GATE CS Core Plus 2028",
+  "GATE CS Core 2029",
+  "GATE CS & DA Core 2029",
   "GATE CS Core Plus 2029",
-  "GATE DA Core 2027",
   "GATE DA Core 2028",
+  "GATE DA 2028 Core Plus",
   "GATE DA Core 2029",
-  "GATE DA Core Plus (MP) 2027",
-  "GATE DA Core Plus (MP) 2028",
-  "GATE DA Core Plus (MP) 2029",
+  "GATE DA 2029 Core Plus",
   "UGC NET Dec 2026",
   "UGC NET June 2027",
   "DSA with Java + Leetcode Problems",

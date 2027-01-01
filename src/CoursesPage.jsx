@@ -213,14 +213,6 @@ const FAANG_COURSE = {
   },
 };
 
-/* ── Crack FAANG curriculum block — reused inside GATE CS / DA Core Plus courses
-   (replaces the older DSA/Java/LeetCode coverage sections). ── */
-const CRACK_FAANG_TRACK = {
-  programLevels: FAANG_COURSE.details.programLevels,
-  dsaCoverage: FAANG_COURSE.details.dsaCoverage,
-  customSections: FAANG_COURSE.details.customSections,
-};
-
 /* ── Permutation & Combinations — Udemy (standalone) ── */
 const PNC_COURSE = {
   id: "udemy-pnc-01",
@@ -284,159 +276,66 @@ const CN_COURSE = {
   marqueeText: "UDEMY COURSE ★ COMPUTER NETWORKS ★ OSI & TCP/IP ★ ROUTING & SWITCHING ★ DNS · HTTP · FTP ★ GATE & INTERVIEWS ★ PROF RBR ★ ",
 };
 
-/* ── AI Generalist OS — 38-Day Builder Program (standalone, very top of page) ──
-   NOTE: this is a different program from the 6-month "AI Generalist Program"
-   in the Featured category below — that one is recorded, this one is a 38-day
-   live cohort. Both are intentionally listed. */
-const AI_OS_COURSE = {
-  id: "ai-generalist-os-01",
-  tag: "38-DAY LIVE COHORT",
-  title: "AI Generalist OS — 38-Day Builder Program",
-  subtitle: "Pratik Padamwar · Zeeshan Ahmad Khan",
-  image: "/courses/ai-generalist-os.jpg",
-  /* Full course landing page, served by this same app at /ai-generalist-os.
-     `internal` makes the CTAs use client-side routing instead of a new tab. */
-  link: "/ai-generalist-os",
-  internal: true,
-  description:
-    "A 38-day live builder program for students, engineers and operators. Understand modern AI, master the tools, and graduate with six real projects — a portfolio, not a certificate of attendance. No coding background required.",
-  highlights: [
-    "38 Live Days · ~75 Hours Live + Lab",
-    "8-Day CTO-Led Build Sprint",
-    "6 Portfolio-Ready Projects",
-    "Capstone, Demo Day & Certificate",
-  ],
-  tools: ["ChatGPT", "Claude", "Perplexity", "n8n", "Replit", "Webflow"],
-  price: "35,000",
-  originalPrice: null,
-  discount: null,
-  marqueeText:
-    "NEW ★ AI GENERALIST OS ★ 38-DAY LIVE COHORT ★ BUILD 6 REAL AI SYSTEMS ★ CTO-LED BUILD SPRINT ★ NO CODING BACKGROUND REQUIRED ★ CAPSTONE + DEMO DAY ★ ",
+/* Refund text shown at the end of the popup for every GATE 2028+ course */
+const NO_REFUND_TEXT = "Once the course is purchased, the fee is non-refundable. No refund requests will be entertained after enrollment.";
+
+/* ── GATE CS & DA combos — listed in both the CS and DA tabs, defined once. ── */
+const CS_DA_CORE_2028 = {
+  tag: "COMBO · GATE 2028", title: "GATE CS & DA Core 2028",
+  subtitle: "Prof. Ravindrababu Ravula",
+  image: "/courses/gate-cs-da-core-2028-v2.jpg",
+  link: "https://voujhg.courses.store/courses/834703",
+  description: "A comprehensive program designed to cover the complete GATE Computer Science and Data Science & Artificial Intelligence syllabi through a structured and consistent approach to learning, practice, and problem-solving.",
+  highlights: ["Complete Syllabus Coverage", "GATE PYQs with Detailed Solutions", "GATE Test Series is included in the course"],
+  price: "15,000", originalPrice: "0", discount: "0", color: "accent",
   details: {
-    overview:
-      "AI Generalist OS is a 38-day live, cohort-based program that takes you from scattered AI exposure to demonstrable capability.\n\nMost people stuck on AI are stuck at the same place: enough exposure to feel behind, not enough structure to build anything. Tool demos create activity — they do not create capability. This program is built around the opposite idea: every phase ends with an artifact you keep.\n\nThe program deliberately occupies the practical middle ground. It is simple enough to enter without a coding background, and deep enough that you finish having built and published six working AI systems.\n\nTheory is taught by an AI research scientist and founder; implementation is led by a CTO. Both are present for all 38 days — you are not handed to a teaching assistant once the build sprint starts.",
-    format: [
-      "Fully LIVE online cohort sessions, every session recorded",
-      "Lab time after each session with instructors still online",
-      "8-day CTO-led implementation sprint",
-      "Project review — your own work looked at and corrected",
-      "Doubt support between sessions via the cohort channel",
-      "Capstone presentation on Demo Day",
-      "Limited seats so every project gets reviewed, not just submitted",
-    ],
-    whatYouLearn: [
-      "The AI ecosystem — AI vs ML vs deep learning vs generative AI",
-      "Prompt engineering: role, context, task, constraints, examples, verification",
-      "How LLMs actually work — tokens, embeddings, context windows",
-      "Agents, RAG and retrieval over your own documents",
-      "APIs, databases and the architecture of a real AI application",
-      "Workflow automation and multi-step AI agents",
-      "Evaluating AI output — accuracy, hallucination, bias, safety, cost and latency",
-      "Turning AI capability into career, freelance, startup or business direction",
-    ],
-    programLevels: [
-      {
-        title: "Phase 1 · Days 1–5 — Foundation",
-        desc: "AI vs ML vs GenAI, LLMs, agents and multimodal AI, then the Prompt Blueprint: role, context, task, constraints, examples, verify. You stop chatting randomly and start directing AI intentionally. Deliverable: your own AI opportunity map plus a prompt library you reuse all program.",
-        tools: ["ChatGPT", "Claude", "Gemini"],
-      },
-      {
-        title: "Phase 2 · Days 6–11 — Tools & Personal AI Stack",
-        desc: "Research, writing, design, voice, video and automation tools assembled into one stack instead of thirty tabs — chosen by job-to-be-done rather than hype. Deliverable: a working research workflow, a content workflow and a daily productivity system.",
-        tools: ["Perplexity", "NotebookLM", "Canva", "ElevenLabs"],
-      },
-      {
-        title: "Phase 3 · Days 12–17 — Model Thinking",
-        desc: "Tokens, embeddings, context windows, RAG, APIs, training vs inference, hallucination, cost and latency. The layer that lets you judge AI output instead of trusting it. Deliverable: an architecture map of a real AI application, drawn and explained by you.",
-        tools: ["OpenAI API", "Embeddings", "Vector stores"],
-      },
-      {
-        title: "Phase 4 · Days 18–25 — CTO-Led Build Sprint",
-        desc: "Eight consecutive days of implementation. Portfolio website, AI chatbot, document assistant, automation workflow, content system and marketing funnel — built on the call, tested, then published. Deliverable: six shipped artifacts. This is the portfolio.",
-        tools: ["Replit", "Webflow", "n8n", "Make"],
-      },
-      {
-        title: "Phase 5 · Days 26–35 — Business & Evaluation",
-        desc: "Sales, support, operations and reporting with AI. Accuracy, hallucination, bias, safety, speed and cost evaluation. Then career, freelance and startup positioning. Deliverable: a career or freelance roadmap, client-ready proposals and an evaluation checklist.",
-        tools: ["CRM workflows", "Funnel templates", "Evaluation rubrics"],
-      },
-      {
-        title: "Phase 6 · Days 36–38 — Capstone & Demo Day",
-        desc: "Finalise, test, tell the story, present live to the cohort and answer questions. Attendance creates exposure; a capstone creates evidence. Deliverable: a presented capstone and a project-linked certificate.",
-        tools: ["Your own stack", "Demo Day", "Certificate"],
-      },
-    ],
-    customSections: [
-      {
-        title: "The Six Things You Build",
-        items: [
-          "Live portfolio website — bio, skills, projects and contact, published at a real URL",
-          "AI chatbot — an assistant answering from your own material, with sources attached",
-          "Document AI assistant — upload PDFs, ask questions, get summaries and extracted fields",
-          "Automation workflow — lead capture, email replies, form-to-sheet, running on its own",
-          "Content + marketing system — calendar, posts, scripts, landing page and follow-up",
-          "Capstone project — one major build, presented live and certified",
-        ],
-      },
-      {
-        title: "How a Week Actually Runs",
-        items: [
-          "LIVE — concept, then a demo built in front of you. Questions answered on the call.",
-          "LAB — you build the same thing on your own screen while instructors are still online.",
-          "ASYNC — doubt support in the cohort channel so you are not stuck for a week.",
-          "REVIEW — your work gets looked at and corrected, which free content structurally cannot do.",
-        ],
-      },
-      {
-        title: "Four Directions After Day 38",
-        items: [
-          "Career — AI generalist, AI workflow operator, AI product analyst, AI QA evaluator",
-          "Freelance — websites, chatbots, automations and content systems you can charge for",
-          "Startup — problem selection, MVP workflow, pricing, distribution, demo and one-pager",
-          "Business — sales, marketing, support and operations automation inside your own company",
-        ],
-      },
-      {
-        title: "What Makes This Different",
-        items: [
-          "Not a workshop — 38 live days with two instructors present throughout",
-          "Not an ML course — no maths prerequisites and no long coding runway before you build",
-          "Artifact-first — if a phase does not produce something you keep, it is not in the program",
-          "Taught at three levels — plain explanation, real workflow, and builder depth if you want it",
-          "Honest positioning — no job guarantee, and no invented placement statistics",
-        ],
-      },
-    ],
-    whatYouGet: [
-      "38 live learning days (~75 hours of live + lab learning)",
-      "8-day CTO-led build sprint",
-      "Six portfolio artifacts, built on the call",
-      "Every session recorded",
-      "100+ prompt library and an AI tools directory",
-      "Proposal, résumé, funnel and content-calendar templates",
-      "AI safety and evaluation checklists",
-      "Project review and doubt support throughout",
-      "Private cohort community and peer network",
-      "Capstone, Demo Day and a project-linked certificate",
-    ],
-    whoIsFor: [
-      "Students who want a portfolio and a demo-day recording before they graduate",
-      "Engineers who want agentic workflows, RAG and evaluation they can defend in a review",
-      "Working professionals wanting productivity, research and workplace automation",
-      "Marketers and creators who want a content engine that runs weekly",
-      "Business owners looking to automate real processes and cut recurring costs",
-      "Freelancers adding a new service line they can quote for",
-      "Aspiring founders who want problem selection, an MVP and a demo",
-    ],
-    outcome: [
-      "A working understanding of the AI ecosystem, end to end",
-      "A personal AI stack that saves you time every week",
-      "Six public, working projects you can show an employer or a client",
-      "The ability to evaluate AI output critically instead of trusting it",
-      "Fluency to talk to technical teams without bluffing",
-      "A clear direction: career, freelance, startup or business",
-    ],
-    note: "No job guarantee is offered — be suspicious of anyone selling one. What this program guarantees is capability you can demonstrate: six public artifacts, an evaluation framework, and positioning for career, freelance, startup or business paths.",
+    overview: "GATE CS + DA (Computer Science + Data Science and Artificial Intelligence)\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nGATE CS + DA is designed to provide comprehensive syllabus coverage for both Computer Science and Data Science & Artificial Intelligence through well-structured lectures, regular practice, and continuous evaluation.\n\nThe focus is on building:\n• Strong conceptual understanding across core subjects\n• Problem-solving ability\n• Familiarity with GATE-level questions\n• Conceptual clarity across Computer Science and Data Science & AI\n• A disciplined and organized preparation strategy\n\nThe course follows a clear and organized learning flow, helping students progress steadily throughout their preparation.\n\nThe learning experience is designed to be simple to follow and consistent over time.",
+    format: ["Recorded lectures with topic-wise structured delivery", "Live doubt-solving sessions", "Discussion Forum group for continuous discussion and academic support", "Lecture notes will be provided after every lecture for revision.", "Regular practice and evaluation to strengthen conceptual understanding."],
+    whatYouLearn: ["Core Computer Science subjects required for GATE CS", "Core Data Science and Artificial Intelligence concepts required for GATE DA", "Application of concepts through problem-solving", "Approaches to solving exam-level questions", "Techniques to improve accuracy and speed", "Effective preparation strategies for both GATE CS and DA."],
+    subjects: ["Engineering Mathematics", "Discrete Mathematics", "Linear Algebra", "Calculus", "Probability and Statistics", "Digital Logic", "Computer Organization and Architecture", "Programming in C", "Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+    daSubjects: ["Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming in Python", "Data Structures and Algorithms", "Database Management and Warehousing"],
+    features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — Both GATE CS and GATE DA subjects are covered comprehensively, with a focus on relevance to the GATE examination.", "Practice After Every Lecture — Each session is supported by practice assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with detailed explanations, helping students understand question patterns and examination expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help students revise efficiently closer to the examination."],
+    outcome: ["Strong conceptual clarity across GATE CS subjects", "Strong understanding of Data Science and AI concepts", "Improved problem-solving ability", "Familiarity with GATE CS and DA examination patterns", "Better accuracy, speed, and time management", "Confidence in approaching and solving exam-level questions", "A structured and consistent preparation approach for both examinations."],
+    refundPolicy: NO_REFUND_TEXT,
+  },
+};
+
+const CS_DA_CORE_2029 = {
+  tag: "COMBO · GATE 2029", title: "GATE CS & DA Core 2029",
+  subtitle: "Prof. Ravindrababu Ravula",
+  image: "/courses/gate-cs-da-core-2029-v2.jpg",
+  link: "https://voujhg.courses.store/834702?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
+  description: "A comprehensive preparation program designed for serious GATE Computer Science (CS) and Data Science & Artificial Intelligence (DA) 2029 aspirants. The course provides structured and complete syllabus coverage through conceptual learning, problem-solving, regular practice, and exam-oriented preparation.",
+  highlights: ["Complete GATE CS & DA syllabus coverage", "Weekly live problem-solving sessions", "GATE Test Series included in the course"],
+  price: "20,000", originalPrice: "0", discount: "0", color: "accent",
+  details: {
+    overview: "The program focuses on building strong fundamentals across both CS and DA subjects while developing the analytical and problem-solving skills required to excel in GATE.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.\n\nComplete syllabus coverage for GATE CS & DA 2029.",
+    subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
+    daSubjects: ["Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming, Data Structures & Algorithms", "Database Management Systems", "Machine Learning", "Artificial Intelligence", "General Aptitude"],
+    features: ["Topic-wise structured recorded lectures", "Complete GATE CS & DA syllabus coverage", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE Previous Year Questions (PYQs) with detailed explanations", "Practice questions and curated assignments", "Subject-wise and full-length mock tests", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class"],
+    whoIsFor: ["Students preparing for GATE CS 2029", "Students preparing for GATE DA 2029", "Aspirants targeting both CS and DA papers", "College students starting their GATE preparation early", "Students seeking comprehensive subject-wise preparation", "Aspirants aiming to strengthen conceptual understanding and problem-solving skills"],
+    outcome: ["Strong conceptual clarity across CS and DA subjects", "Improved analytical and problem-solving abilities", "Familiarity with GATE CS and DA exam patterns", "Confidence in solving GATE-level questions", "Better accuracy, speed, and time management", "A structured approach to preparation, practice, and revision"],
+    refundPolicy: NO_REFUND_TEXT,
+  },
+};
+
+const CS_DA_CORE_2030 = {
+  tag: "COMBO · GATE 2030", title: "GATE CS & DA Core 2030",
+  subtitle: "Prof. Ravindrababu Ravula",
+  image: "/courses/gate-cs-da-core-2030-v2.jpg",
+  link: "https://voujhg.courses.store/938460?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
+  description: "A comprehensive program designed to cover the complete GATE Computer Science and Data Science & Artificial Intelligence syllabi through a structured and consistent approach to learning, practice, and problem-solving.",
+  highlights: ["Complete Syllabus Coverage", "GATE PYQs with Detailed Solutions", "GATE Test Series is included in the course"],
+  price: "25,000", originalPrice: "0", discount: "0", color: "accent",
+  details: {
+    overview: "Recorded content will be available.\n\nGATE Test Series is included in the course.\n\nGATE CS + DA 2030 is designed to provide comprehensive syllabus coverage for both Computer Science and Data Science & Artificial Intelligence through well-structured lectures, regular practice, and continuous evaluation.\n\nThe focus is on building:\n• Strong conceptual understanding across core subjects\n• Problem-solving ability\n• Familiarity with GATE-level questions\n• Conceptual clarity across Computer Science and Data Science & AI\n• A disciplined and organized preparation strategy\n\nThe course follows a clear and organized learning flow, helping students progress steadily throughout their preparation.\n\nThe learning experience is designed to be simple to follow and consistent over time.",
+    format: ["Recorded lectures with topic-wise structured delivery", "Live doubt-solving sessions", "Discussion Forum group for continuous discussion and academic support", "Lecture notes provided after every lecture for revision", "Regular practice and evaluation to strengthen conceptual understanding"],
+    whatYouLearn: ["Core Computer Science subjects required for GATE CS", "Core Data Science and Artificial Intelligence concepts required for GATE DA", "Application of concepts through problem-solving", "Approaches to solving exam-level questions", "Techniques to improve accuracy and speed", "Effective preparation strategies for both GATE CS and DA"],
+    subjects: ["Engineering Mathematics", "Discrete Mathematics", "Linear Algebra", "Calculus", "Probability and Statistics", "Digital Logic", "Computer Organization and Architecture", "Programming in C", "Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+    daSubjects: ["Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming in Python", "Data Structures and Algorithms", "Database Management and Warehousing"],
+    features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — Both GATE CS and GATE DA subjects are covered comprehensively, with a focus on relevance to the GATE examination.", "Practice After Every Lecture — Each session is supported by practice assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with detailed explanations, helping students understand question patterns and examination expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help students revise efficiently closer to the examination."],
+    outcome: ["Strong conceptual clarity across GATE CS subjects", "Strong understanding of Data Science and AI concepts", "Improved problem-solving ability", "Familiarity with GATE CS and DA examination patterns", "Better accuracy, speed, and time management", "Confidence in approaching and solving exam-level questions", "A structured and consistent preparation approach for both examinations"],
+    refundPolicy: NO_REFUND_TEXT,
   },
 };
 
@@ -446,111 +345,25 @@ const CATEGORIES = [
     key: "featured",
     label: "Featured",
     heading: "Featured Courses",
-    description: "Start your learning journey — explore our AI Generalist Program and Free Practice Questions all in one place.",
+    description: "Start your learning journey with our Free Practice Questions and Tests.",
     count: 2,
     courses: [
       {
-        id: "ai-generalist-01",
-        tag: "6-MONTH PROGRAM",
-        title: "AI Generalist Program",
-        subtitle: "Become an AI Generalist in 6 Months",
-        image: "/courses/ai generalist.jpg",
-        link: "https://voujhg.courses.store/842454",
-        description: "A comprehensive program designed to help learners build practical AI skills across multiple domains — from AI fundamentals to building real-world AI applications using modern tools and workflows.",
-        highlights: ["6 Structured Levels", "Hands-on Tool-Based Learning", "Capstone Project & Demo Day", "Real-World AI Applications"],
-        price: "35,000",
-        originalPrice: "0",
-        discount: "0",
-        color: "solid-gold",
-        marqueeText: "FEATURED ★ AI GENERALIST PROGRAM ★ 6 MONTHS ★ HANDS-ON LEARNING ★ REAL-WORLD TOOLS ★ CAPSTONE PROJECT ★ ",
-        details: {
-          overview: "A comprehensive program designed to help learners build practical AI skills across multiple domains. The course covers everything from understanding AI fundamentals to building real-world AI applications using modern tools and workflows.\n\nThe focus is on hands-on learning, structured progression, and real-world problem solving, enabling learners to apply AI effectively across industries.",
-          format: [
-            "Structured learning across 6 levels",
-            "Hands-on assignments and practical exercises",
-            "Tool-based learning with real-world applications",
-            "Capstone project for end-to-end implementation",
-            "Demo Day presentation",
-          ],
-          whatYouLearn: [
-            "Fundamentals of Artificial Intelligence and Generative AI",
-            "Working with Large Language Models (LLMs)",
-            "Prompt engineering and optimization techniques",
-            "AI-based content creation (text, image, video, voice)",
-            "Automation using workflows and AI agents",
-            "Building and deploying AI-powered applications",
-          ],
-          programLevels: [
-            {
-              title: "Level 1 & 2 — Foundations of LLMs, RAG & Prompt Engineering",
-              desc: "Learn the fundamentals of AI, Generative AI, and Large Language Models. Understand prompt engineering techniques, prompt chaining, and introduction to Retrieval-Augmented Generation (RAG).",
-              tools: ["Hugging Face Hub", "GPT-4 (OpenAI Playground)", "Playground AI", "OpenAI API", "Google Gemini Deep Research", "Google AI Studio", "Claude", "Fireflies", "NotebookLM", "Vapi", "Gamma", "ElevenLabs", "Surf AI", "Replit", "Rows"],
-            },
-            {
-              title: "Level 3 — AI for Image & Video Creation",
-              desc: "Explore generative AI for images and videos, diffusion models, and tools for creating visual and media content.",
-              tools: ["Leonardo AI", "MidJourney", "Runway ML", "Pika AI", "HeyGen", "Synthesia", "Stability AI", "D-ID", "ElevenLabs"],
-            },
-            {
-              title: "Level 4 — Automate Tasks with AI Agents",
-              desc: "Understand workflow automation, build AI agents, and design multi-step automation systems using modern tools.",
-              tools: ["n8n", "Zapier", "Make (Integromat)", "LangChain", "Relevance AI", "Agentive AI"],
-            },
-            {
-              title: "Level 5 — Building AI-Powered Applications",
-              desc: "Learn to build AI-powered applications, create chatbots, integrate APIs, and deploy real-world solutions.",
-              tools: ["v0 (Vercel)", "Cursor AI", "Bubble", "Supabase", "Bolt.new"],
-            },
-            {
-              title: "Level 6 — Final Project (Capstone)",
-              desc: "Apply all concepts to build an end-to-end AI solution and solve a real-world problem.",
-              tools: ["Cursor AI", "Postman", "SDXL", "Runway ML", "ElevenLabs", "LangChain / n8n"],
-            },
-          ],
-          whatYouGet: [
-            "Complete structured learning across 6 levels",
-            "Hands-on assignments and practice",
-            "Real-world tool exposure",
-            "Capstone project",
-            "Demo Day presentation",
-          ],
-          whoIsFor: [
-            "Beginners exploring AI",
-            "Students and recent graduates",
-            "Working professionals",
-            "Individuals interested in automation and AI applications",
-          ],
-          outcome: [
-            "Strong understanding of AI and LLMs",
-            "Ability to use AI tools effectively",
-            "Capability to automate workflows",
-            "Experience in building AI-powered applications",
-            "Confidence to solve real-world problems using AI",
-          ],
-          features: [
-            "Structured learning path",
-            "Practical and tool-based approach",
-            "Industry-relevant curriculum",
-            "Focus on real-world applications",
-          ],
-        },
-      },
-      {
         id: "free10k", tag: "FREE · GATE CS & DA", title: "10000+ Free Practice Questions and 1000+ Free Tests",
         subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/10000+ free practice questions.jpg",
+        image: "/courses/free-practice-10k-v2.jpg",
         link: "https://voujhg.courses.store/842456?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "Free 10,000+ Practice Questions & 500+ Tests for GATE CS & DA. Prepare smarter and stronger with our comprehensive practice platform — now available completely FREE.",
-        highlights: ["10,000+ High-Quality Practice Questions", "500+ Full-length & Topic-wise Tests", "Detailed Solutions & Performance Analysis", "Covers Entire GATE CS & DA Syllabus"],
+        description: "Free 10,000+ Practice Questions & 1000+ Tests for GATE CS & DA. Prepare smarter and stronger with our comprehensive practice platform — now available completely FREE.",
+        highlights: ["10,000+ High-Quality Practice Questions", "1000+ Full-length & Topic-wise Tests", "Detailed Solutions & Performance Analysis", "Covers Entire GATE CS & DA Syllabus"],
         price: "FREE", originalPrice: "0", discount: "0", color: "gold", isFree: true,
-        marqueeText: "FREE PRACTICE ★ 10000+ QUESTIONS ★ 500+ TESTS ★ GATE CS & DA ★ ",
+        marqueeText: "FREE PRACTICE ★ 10000+ QUESTIONS ★ 1000+ TESTS ★ GATE CS & DA ★ ",
         details: {
-          overview: "Prepare smarter and stronger for GATE CS and Data Science & AI (DA) with our comprehensive practice platform — now available completely FREE.\n\nWe provide 10,000+ high-quality practice questions covering the entire GATE syllabus, carefully designed to strengthen your concepts and improve problem-solving skills. Along with this, get access to 500+ full-length and topic-wise tests that simulate the real exam environment and help you track your performance effectively.\n\nWhether you are just starting your preparation or revising before the exam, this platform ensures you have everything you need to excel in GATE CS & DA.\n\nStart practicing today and take one step closer to your dream rank — absolutely free!",
+          overview: "Prepare smarter and stronger for GATE CS and Data Science & AI (DA) with our comprehensive practice platform — now available completely FREE.\n\nWe provide 10,000+ high-quality practice questions covering the entire GATE syllabus, carefully designed to strengthen your concepts and improve problem-solving skills. Along with this, get access to 1000+ full-length and topic-wise tests that simulate the real exam environment and help you track your performance effectively.\n\nWhether you are just starting your preparation or revising before the exam, this platform ensures you have everything you need to excel in GATE CS & DA.\n\nStart practicing today and take one step closer to your dream rank — absolutely free!",
           whatYouLearn: ["Build strong fundamentals across all subjects", "Practice a wide variety of questions (easy to advanced level)", "Analyze your performance with detailed solutions", "Improve speed, accuracy, and confidence"],
-          whatYouGet: ["10,000+ practice questions covering entire GATE CS & DA syllabus", "500+ full-length and topic-wise tests", "Detailed solutions for every question", "Performance analytics to track progress", "Real exam environment simulation", "Completely free access — no payment required"],
+          whatYouGet: ["10,000+ practice questions covering entire GATE CS & DA syllabus", "1000+ full-length and topic-wise tests", "Detailed solutions for every question", "Performance analytics to track progress", "Real exam environment simulation", "Completely free access — no payment required"],
           whoIsFor: ["Students starting their GATE CS / DA preparation", "Aspirants in the revision phase before the exam", "Anyone looking for high-quality free practice material", "Students who want to benchmark themselves against the GATE pattern"],
           outcome: ["Strong conceptual foundation across all GATE topics", "Improved problem-solving speed and accuracy", "Confidence built through extensive practice", "Clear understanding of personal strengths and weaknesses"],
-          note: "Sign up on the platform to access all 10,000+ questions and 500+ tests — completely free.",
+          note: "Sign up on the platform to access all 10,000+ questions and 1000+ tests — completely free.",
         },
       },
       /* ──────────────────────────────────────────────────────────────
@@ -618,75 +431,6 @@ const CATEGORIES = [
       */
     ],
   },
-      {
-    key: "crashcourses",
-    label: "Crash Courses",
-    heading: "GATE 2027 Crash Courses",
-    description: "Fast, focused self-paced crash courses for last-mile GATE 2027 revision — built for students who need concentrated, high-yield preparation.",
-    count: 3,
-    courses: [
-      {
-        id: 201, tag: "CRASH COURSE · GATE CS 2027", title: "GATE CS 2027 Crash Course (Self Paced)",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate-cs-2027-crash-course.jpg",
-        link: "https://voujhg.courses.store/903735?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A fast-paced, self-paced crash course covering the complete GATE CS syllabus, designed for focused last-mile revision and quick concept reinforcement before the exam.",
-        highlights: ["Complete GATE CS Syllabus", "Recorded · Self-Paced", "Crash Revision Format"],
-        price: "5,000", originalPrice: "0", discount: "0", color: "dark",
-        details: {
-          overview: "GATE CS 2027 Crash Course is a self-paced, condensed program built for students who need fast, high-yield revision of the complete GATE CS syllabus in the final stretch of preparation. It focuses on concept clarity, quick recall, and exam-oriented practice rather than long-format teaching.",
-          format: ["Structured recorded video lectures, topic-wise", "Condensed, high-yield revision format", "Doubt-solving support via the discussion forum"],
-          whatYouLearn: ["Quick recall of core GATE CS subjects", "Application of concepts through problem-solving", "Approach to solving exam-level questions under time pressure", "Techniques to improve accuracy and speed in the final stretch"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          features: ["Condensed Concept Delivery — Fast-paced revision of every subject", "Practice After Every Module — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving"],
-          whatYouGet: ["Complete recorded crash-course coverage", "Practice assignments with solutions", "PYQ discussion and analysis", "Access to student discussion forum"],
-          whoIsFor: ["Students in the final revision phase before GATE CS 2027", "Aspirants who have covered the syllabus and need fast recall", "Working professionals with limited preparation time", "Students who want a compact, exam-focused revision plan"],
-          outcome: ["Quick, structured revision of the full GATE CS syllabus", "Improved recall speed and accuracy", "Confidence to attempt the exam under time pressure"],
-          note: "This is a condensed crash-course format focused on revision, not a full first-time teaching course.",
-        },
-      },
-      {
-        id: 202, tag: "CRASH COURSE · GATE DA 2027", title: "GATE DA 2027 Crash Course (Self Paced)",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate-da-2027-crash-course.jpg",
-        link: "https://voujhg.courses.store/903737?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A fast-paced, self-paced crash course covering the complete GATE DA syllabus, designed for focused last-mile revision and quick concept reinforcement before the exam.",
-        highlights: ["Complete GATE DA Syllabus", "Recorded · Self-Paced", "Crash Revision Format"],
-        price: "5,000", originalPrice: "0", discount: "0", color: "dark",
-        details: {
-          overview: "GATE DA 2027 Crash Course is a self-paced, condensed program built for students who need fast, high-yield revision of the complete GATE Data Science & AI syllabus in the final stretch of preparation. It focuses on concept clarity, quick recall, and exam-oriented practice rather than long-format teaching.",
-          format: ["Structured recorded video lectures, topic-wise", "Condensed, high-yield revision format", "Doubt-solving support via the discussion forum"],
-          whatYouLearn: ["Quick recall of core GATE DA subjects", "Application of concepts through problem-solving", "Approach to solving exam-level questions under time pressure", "Techniques to improve accuracy and speed in the final stretch"],
-          subjects: ["Probability & Statistics", "Linear Algebra", "Calculus & Optimization", "Programming, Data Structures & Algorithms", "Database Management & Warehousing", "Machine Learning", "AI"],
-          features: ["Condensed Concept Delivery — Fast-paced revision of every subject", "Practice After Every Module — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving"],
-          whatYouGet: ["Complete recorded crash-course coverage", "Practice assignments with solutions", "PYQ discussion and analysis", "Access to student discussion forum"],
-          whoIsFor: ["Students in the final revision phase before GATE DA 2027", "Aspirants who have covered the syllabus and need fast recall", "Working professionals with limited preparation time", "Students who want a compact, exam-focused revision plan"],
-          outcome: ["Quick, structured revision of the full GATE DA syllabus", "Improved recall speed and accuracy", "Confidence to attempt the exam under time pressure"],
-          note: "This is a condensed crash-course format focused on revision, not a full first-time teaching course.",
-        },
-      },
-      {
-        id: 203, tag: "CRASH COURSE · COMBO · GATE 2027", title: "GATE CS & DA 2027 Crash Course (Self Paced)",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate-cs-da-2027-crash-course.jpg",
-        link: "https://voujhg.courses.store/903738?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A fast-paced, self-paced crash course covering the complete GATE CS and DA syllabus, designed for focused last-mile revision and quick concept reinforcement before the exam.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Crash Combo"],
-        price: "9,000", originalPrice: "0", discount: "0", color: "accent",
-        details: {
-          overview: "GATE CS & DA 2027 Crash Course is a self-paced, condensed program built for students who need fast, high-yield revision of the complete GATE CS and DA syllabus in the final stretch of preparation. It focuses on concept clarity, quick recall, and exam-oriented practice rather than long-format teaching.",
-          format: ["Structured recorded video lectures, topic-wise", "Condensed, high-yield revision format covering both CS and DA", "Doubt-solving support via the discussion forum"],
-          whatYouLearn: ["Quick recall of core GATE CS and DA subjects", "Application of concepts through problem-solving", "Approach to solving exam-level questions under time pressure", "Techniques to improve accuracy and speed in the final stretch"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude", "Probability & Statistics", "Linear Algebra", "Machine Learning", "AI"],
-          features: ["Condensed Concept Delivery — Fast-paced revision across both syllabi", "Practice After Every Module — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving"],
-          whatYouGet: ["Complete recorded crash-course coverage for CS and DA", "Practice assignments with solutions", "PYQ discussion and analysis", "Access to student discussion forum"],
-          whoIsFor: ["Students in the final revision phase before GATE CS & DA 2027", "Aspirants attempting both papers who need fast recall", "Working professionals with limited preparation time", "Students who want a compact, exam-focused revision plan across both syllabi"],
-          outcome: ["Quick, structured revision of the full GATE CS & DA syllabus", "Improved recall speed and accuracy across both papers", "Confidence to attempt the exam under time pressure"],
-          note: "This is a condensed crash-course format focused on revision, not a full first-time teaching course.",
-        },
-      },
-    ],
-  },
   {
     key: "testseries",
     label: "Test Series",
@@ -694,44 +438,6 @@ const CATEGORIES = [
     description: "Sharpen your exam readiness with full-length mock tests, subject-wise tests, and detailed performance analysis.",
     count: 3,
     courses: [
-      {
-        id: 11, tag: "GATE CS", title: "GATE CS 2027 Test Series",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/challenging test series gate cs.jpg",
-        link: "https://voujhg.courses.store/834932?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A structured test series designed to simulate the actual GATE exam environment, allowing you to practice under exam conditions and assess your performance regularly.",
-        highlights: ["Full-Length Mocks", "Subject-wise Tests", "Detailed Analysis", "Performance Tracking"],
-        price: "3,999", originalPrice: "4,999", discount: "20", color: "dark",
-        details: {
-          overview: "This test series is created to simulate the actual GATE exam environment, allowing you to practice under exam conditions and assess your performance regularly. The focus is on helping you identify strengths and weak areas, improve problem-solving speed and accuracy, and build confidence for the final exam.",
-          format: ["Topic-wise tests covering individual subjects", "Sectional tests for combined topics", "Full-length tests based on GATE exam pattern"],
-          whatYouLearn: ["Identify strengths and weak areas", "Improve problem-solving speed and accuracy", "Build confidence for the final exam"],
-          features: ["Exam-Level Practice — Tests designed to reflect real GATE CS patterns and difficulty", "Detailed Solutions — Every question explained with the correct approach", "Performance Tracking — Analyze progress and identify areas for improvement", "Regular Practice — Maintain consistency and improve speed"],
-          whatYouGet: ["Multiple topic-wise and sectional tests", "Full-length mock tests (exam-level)", "Detailed solutions for all questions", "Performance analysis after each test", "Ranking and score evaluation"],
-          whoIsFor: ["Students preparing for GATE CS 2027", "Aspirants looking to evaluate their preparation", "Those who want to improve accuracy and time management", "Students nearing revision or final preparation phase"],
-          outcome: ["Gain familiarity with the GATE exam pattern", "Improve speed and accuracy", "Identify weak areas and work on them", "Build confidence for the final exam"],
-          note: "This test series is focused on practice and evaluation. It does not include full-length teaching sessions.",
-        },
-      },
-      {
-        id: 12, tag: "GATE DA", title: "GATE DA 2027 Test Series",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/challenging test series gate da.jpg",
-        link: "https://voujhg.courses.store/834931?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A structured test series designed to help you evaluate your preparation, improve accuracy, and build confidence for GATE Data Science & AI 2027.",
-        highlights: ["Full-Length Mocks", "Subject-wise Tests", "Detailed Analysis", "Performance Tracking"],
-        price: "3,999", originalPrice: "4,999", discount: "20", color: "dark",
-        details: {
-          overview: "This test series is designed to simulate the actual GATE DA exam environment, allowing you to practice under timed conditions and assess your performance regularly. The focus is on helping you identify strong and weak areas, improve accuracy and problem-solving speed, and develop confidence in handling exam-level questions.",
-          format: ["Topic-wise tests covering individual subjects", "Sectional tests combining multiple topics", "Full-length mock tests based on GATE DA pattern"],
-          whatYouLearn: ["Identify strong and weak areas", "Improve accuracy and problem-solving speed", "Develop confidence in handling exam-level questions"],
-          features: ["Exam-Oriented Practice — Tests designed to match real GATE DA question patterns", "Detailed Solutions — Step-by-step explanations for concepts and approach", "Performance Tracking — Track progress and identify areas that need improvement", "Consistent Practice — Improve speed, accuracy, and time management"],
-          whatYouGet: ["Topic-wise and sectional tests", "Full-length mock tests (exam-level)", "Detailed solutions for all questions", "Performance analysis after each test", "Score evaluation and ranking"],
-          whoIsFor: ["Students preparing for GATE DA 2027", "Aspirants looking to evaluate their preparation", "Those who want to improve accuracy and consistency", "Students in revision or final preparation phase"],
-          outcome: ["Gain familiarity with GATE DA exam pattern", "Improve speed and accuracy", "Identify and work on weak areas", "Build confidence for the final exam"],
-          note: "This test series is focused on practice and evaluation. It does not include full-length teaching sessions.",
-        },
-      },
       {
         id: 13, tag: "UGC NET", title: "UGC NET Test Series",
         subtitle: "Prof Ravindrababu Ravula",
@@ -761,318 +467,123 @@ const CATEGORIES = [
     count: 9,
     courses: [
       {
-        id: 1, tag: "GATE 2027", title: "GATE CS Core 2027",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs 2027 core.jpg",
-        link: "https://voujhg.courses.store/834718?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete GATE CS Syllabus", "Recorded · Self-Paced", "Structured Learning Path"],
-        price: "9,999", originalPrice: "15,000", discount: "34", color: "dark",
-        details: {
-          overview: "Gate CS Core is built to provide complete syllabus coverage through well-structured recorded classes, supported by regular practice and evaluation. The focus is on building strong conceptual understanding, problem-solving ability, and familiarity with GATE-level questions. The course follows a clear and organized flow, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for GATE CS 2027", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation", "Aspirants who want a clear and organized study plan"],
-          outcome: ["Strong conceptual clarity across all subjects", "Improved problem-solving ability", "Familiarity with GATE exam patterns", "A structured approach to preparation"],
-
-        },
-      },
-      {
-        id: 2, tag: "COMBO · GATE 2027", title: "GATE CS & DA Core 2027",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs+da 2027 core.jpg",
-        link: "https://voujhg.courses.store/834704?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Combo"],
-        price: "16,999", originalPrice: "25,000", discount: "33", color: "accent",
-        details: {
-          overview: "Gate CS & DA Core is a comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach. The course provides strong conceptual understanding across both CS and DA subjects, supported by regular practice and evaluation, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Core Data Science and AI concepts required for GATE DA", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete CS & DA Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering both CS and DA syllabi", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for both GATE CS and DA 2027", "Aspirants who want maximum flexibility across both papers", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation"],
-          outcome: ["Strong conceptual clarity across all CS and DA subjects", "Improved problem-solving ability for both papers", "Familiarity with GATE exam patterns for CS and DA", "A structured approach to preparation"],
-
-        },
-      },
-      {
-        id: 3, tag: "MOST POPULAR · GATE 2027", title: "GATE CS Core Plus 2027",
-        subtitle: "Prof Ravindrababu Ravula · Syed Peera Saheb",
-        image: "/courses/gate cs 2027 core plus.jpg",
-        link: "https://voujhg.courses.store/834715?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "GATE CS + Crack FAANG. Includes complete GATE preparation along with Data Structures, Algorithms, Java programming and LeetCode problem solving.",
-        highlights: ["Complete GATE CS Prep", "DSA with Java", "LeetCode Problems"],
-        price: "14,999", originalPrice: "25,000", discount: "41", color: "accent",
-        details: {
-          overview: "Gate CS Core Plus for GATE CS 2027 is a comprehensive recorded, self-paced program designed to combine complete GATE syllabus coverage with practical programming skills and structured preparation. Along with GATE preparation, this program also builds strong foundations in Algorithms, Data Structures, Java programming, and problem-solving through LeetCode, ensuring that your learning is both exam-focused and application-oriented.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum for brainstorming of sessions", "Integrated learning of GATE subjects, DSA, Java, and LeetCode", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Strong understanding of core Computer Science subjects", "Practical knowledge of Data Structures and Algorithms", "Java programming skills for problem-solving", "Experience in solving problems on LeetCode", "Improved accuracy and speed for GATE-level questions", "A structured and consistent preparation approach"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          ...CRACK_FAANG_TRACK,
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Analysis — Previous Year Questions with proper approach", "Coding Practice & Problem Solving — Regular sessions to strengthen DSA and coding", "High-Quality Practice Sets — Curated questions for GATE and concept strengthening", "Weekly quizzes, tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes", "Complete GATE CS syllabus coverage", "100+ hours of DSA + Java + LeetCode recorded sessions", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to discussion forum"],
-          whoIsFor: ["Students preparing for GATE CS 2027", "Those who want both GATE preparation and coding skills", "College students balancing academics, placements, and GATE", "Aspirants looking for a structured and practical approach", "People preparing for interviews of product based companies"],
-          outcome: ["Strong conceptual clarity across all GATE CS subjects", "Solid foundation in Data Structures and Algorithms", "Practical coding experience using Java", "Confidence in solving problems on LeetCode", "A structured and consistent preparation approach"],
-        },
-      },
-      {
         id: 4, tag: "GATE 2028", title: "GATE CS Core 2028",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs 2028 core.jpg",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-cs-core-2028-v2.jpg",
         link: "https://voujhg.courses.store/834717?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete GATE CS Syllabus", "Recorded · Self-Paced", "Early Bird Advantage"],
-        price: "14,999", originalPrice: "25,000", discount: "41", color: "dark",
+        description: "A comprehensive program designed for serious GATE Computer Science aspirants who want a structured, consistent, and result-oriented preparation experience. The course focuses on complete preparation through conceptual learning, regular practice, problem-solving, and exam-oriented guidance.",
+        highlights: ["600+ hours of recorded lectures", "10,000+ practice questions", "GATE Test Series included in the course"],
+        price: "10,000", originalPrice: "0", discount: "0", color: "dark",
         details: {
-          overview: "Gate CS Core is built to provide complete syllabus coverage through well-structured recorded classes, supported by regular practice and evaluation. The focus is on building strong conceptual understanding, problem-solving ability, and familiarity with GATE-level questions. The course follows a clear and organized flow, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for GATE CS 2028", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation", "Aspirants who want a clear and organized study plan"],
-          outcome: ["Strong conceptual clarity across all subjects", "Improved problem-solving ability", "Familiarity with GATE exam patterns", "A structured approach to preparation"],
-
+          overview: "Recorded content will be available.\n\nGATE Test Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.\n\nThe program is designed to help students develop:\n• Strong conceptual understanding\n• Problem-solving ability\n• Familiarity with GATE-level questions\n• Accuracy, speed, and exam temperament\n• A disciplined and organized preparation strategy",
+          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+          features: ["600+ hours of recorded lectures", "Recorded topic-wise structured lectures", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE PYQs with detailed explanations", "10,000+ practice questions", "140+ tests, including topic, subject, multi-subject, and grand tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class"],
+          whoIsFor: ["Students preparing for GATE CS 2028", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation", "Aspirants seeking comprehensive subject-wise preparation", "Students aiming to improve conceptual clarity and problem-solving skills", "Aspirants who want a clear and organized study plan"],
+          outcome: ["Strong conceptual clarity across subjects", "Improved problem-solving ability", "Familiarity with GATE exam patterns", "Confidence in solving exam-level questions", "Better accuracy, speed, and time management", "A structured approach to preparation and revision"],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
-      {
-        id: 5, tag: "COMBO · GATE 2028", title: "GATE CS & DA Core 2028",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs+da 2028 core.jpg",
-        link: "https://voujhg.courses.store/courses/834703",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Combo"],
-        price: "22,999", originalPrice: "35,000", discount: "35", color: "accent",
-        details: {
-          overview: "Gate CS & DA Core is a comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach. The course provides strong conceptual understanding across both CS and DA subjects, supported by regular practice and evaluation, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Core Data Science and AI concepts required for GATE DA", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete CS & DA Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering both CS and DA syllabi", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for both GATE CS and DA 2028", "Aspirants who want maximum flexibility across both papers", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation"],
-          outcome: ["Strong conceptual clarity across all CS and DA subjects", "Improved problem-solving ability for both papers", "Familiarity with GATE exam patterns for CS and DA", "A structured approach to preparation"],
-
-        },
-      },
+      { id: 5, ...CS_DA_CORE_2028 },
       {
         id: 6, tag: "MOST POPULAR · GATE 2028", title: "GATE CS Core Plus 2028",
-        subtitle: "Prof Ravindrababu Ravula · Syed Peera Saheb",
-        image: "/courses/gate cs 2028 core plus.jpg",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-cs-core-plus-2028-v2.jpg",
         link: "https://voujhg.courses.store/834714?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "GATE CS + Crack FAANG. Includes complete GATE preparation along with Data Structures, Algorithms, Java programming and LeetCode problem solving.",
-        highlights: ["Complete GATE CS Prep", "DSA with Java", "LeetCode Problems"],
-        price: "19,999", originalPrice: "30,000", discount: "34", color: "accent",
+        description: "A comprehensive program designed for serious GATE Computer Science aspirants who want complete GATE preparation along with practical coding skills in DSA, Python and LeetCode problem solving. The course combines conceptual learning, structured preparation, coding practice, and problem-solving to build both exam-oriented and industry-relevant skills.",
+        highlights: ["600+ hours of recorded GATE CS lectures", "100+ hours of DSA + Python + LeetCode recorded lectures", "GATE Test Series included in the course"],
+        price: "15,000", originalPrice: "0", discount: "0", color: "accent",
         details: {
-          overview: "Gate CS Core Plus for GATE CS 2028 is a comprehensive recorded, self-paced program designed to combine complete GATE syllabus coverage with practical programming skills and structured preparation. Along with GATE preparation, this program also builds strong foundations in Algorithms, Data Structures, Java programming, and problem-solving through LeetCode, ensuring that your learning is both exam-focused and application-oriented.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum for brainstorming of sessions", "Integrated learning of GATE subjects, DSA, Java, and LeetCode", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Strong understanding of core Computer Science subjects", "Practical knowledge of Data Structures and Algorithms", "Java programming skills for problem-solving", "Experience in solving problems on LeetCode", "Improved accuracy and speed for GATE-level questions", "A structured and consistent preparation approach"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          ...CRACK_FAANG_TRACK,
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Analysis — Previous Year Questions with proper approach", "Coding Practice & Problem Solving — Regular sessions to strengthen DSA and coding", "High-Quality Practice Sets — Curated questions for GATE and concept strengthening", "Weekly quizzes, tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes", "Complete GATE CS syllabus coverage", "100+ hours of DSA + Java + LeetCode recorded sessions", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to discussion forum"],
-          whoIsFor: ["Students preparing for GATE CS 2028", "Those who want both GATE preparation and coding skills", "College students balancing academics, placements, and GATE", "Aspirants looking for a structured and practical approach", "People preparing for interviews of product based companies"],
-          outcome: ["Strong conceptual clarity across all GATE CS subjects", "Solid foundation in Data Structures and Algorithms", "Practical coding experience using Java", "Confidence in solving problems on LeetCode", "A structured and consistent preparation approach"],
+          overview: "Recorded content will be available.\n\nTest Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.\n\nThe program is designed to help students develop:\n• Strong conceptual understanding across core Computer Science subjects\n• Practical problem-solving ability using DSA and Python\n• Confidence in solving LeetCode problems\n• Accuracy, speed, and exam temperament\n• A disciplined and organized preparation strategy",
+          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Python Programming", "LeetCode Problem Solving", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+          features: ["600+ hours of recorded GATE CS lectures", "100+ hours of DSA + Python + LeetCode recorded lectures", "Recorded topic-wise structured lectures", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE PYQs with detailed explanations", "10,000+ practice questions", "140+ tests including topic, subject, multi-subject, and grand tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class", "Job Assistanceship based on mock test performance"],
+          whoIsFor: ["Students preparing for GATE CS 2028", "Aspirants who want both GATE preparation and coding skills", "College students balancing academics, placements, and GATE preparation", "Working professionals looking for structured preparation", "Students preparing for coding interviews and product-based companies"],
+          outcome: ["Strong conceptual clarity across GATE CS subjects", "Solid foundation in Data Structures & Algorithms", "Practical coding experience using Python", "Confidence in solving LeetCode problems", "Familiarity with GATE exam patterns and coding interviews", "A structured and consistent preparation approach"],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
       {
         id: 7, tag: "GATE 2029", title: "GATE CS Core 2029",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs 2029 core.jpg",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-cs-core-2029-v2.jpg",
         link: "https://voujhg.courses.store/834716?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete GATE CS Syllabus", "Recorded · Self-Paced", "Maximum Prep Time"],
-        price: "19,999", originalPrice: "35,000", discount: "43", color: "dark",
+        description: "A comprehensive program designed for serious GATE Computer Science 2029 aspirants who want structured, consistent, and result-oriented preparation. The course focuses on complete syllabus coverage through conceptual learning, regular practice, problem-solving, and exam-oriented guidance.",
+        highlights: ["600+ hours of recorded lectures", "10,000+ practice questions", "GATE Test Series included in the course"],
+        price: "15,000", originalPrice: "0", discount: "0", color: "dark",
         details: {
-          overview: "Gate CS Core is built to provide complete syllabus coverage through well-structured recorded classes, supported by regular practice and evaluation. The focus is on building strong conceptual understanding, problem-solving ability, and familiarity with GATE-level questions. The course follows a clear and organized flow, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
+          overview: "Recorded content will be available.\n\nGATE Test Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.",
+          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
           csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
+            { subject: "Engineering Mathematics", topics: "Discrete Mathematics. Linear Algebra. Calculus. Probability and Statistics." },
+            { subject: "Digital Logic", topics: "Boolean Algebra. Combinational and Sequential Circuits. Logic Minimization. Number Systems and Computer Arithmetic." },
+            { subject: "Computer Organization & Architecture", topics: "Machine Instructions and Addressing Modes. ALU, Datapath and Control Unit. Instruction Pipelining and Pipeline Hazards. Memory Hierarchy. I/O Organization." },
+            { subject: "Programming and Data Structures", topics: "Programming in C. Recursion. Arrays, Stacks and Queues. Linked Lists. Trees, Binary Search Trees and Heaps. Graphs." },
+            { subject: "Algorithms", topics: "Searching, Sorting and Hashing. Time and Space Complexity. Greedy Algorithms. Dynamic Programming. Divide and Conquer. Graph Algorithms. Minimum Spanning Trees and Shortest Paths." },
+            { subject: "Theory of Computation", topics: "Regular Expressions and Finite Automata. Context-Free Grammars and Pushdown Automata. Regular and Context-Free Languages. Pumping Lemma. Turing Machines and Undecidability." },
+            { subject: "Compiler Design", topics: "Lexical Analysis. Parsing. Syntax-Directed Translation. Runtime Environments. Intermediate Code Generation. Code Optimization and Data Flow Analysis." },
+            { subject: "Operating Systems", topics: "System Calls, Processes and Threads. Inter-Process Communication. Concurrency and Synchronization. Deadlocks. CPU and I/O Scheduling. Memory Management and Virtual Memory. File Systems." },
+            { subject: "Databases", topics: "ER Model and Relational Model. Relational Algebra and Tuple Calculus. SQL. Integrity Constraints and Normalization. File Organization and Indexing. B and B+ Trees. Transactions and Concurrency Control." },
+            { subject: "Computer Networks", topics: "OSI and TCP/IP Models. Network Switching and Framing. Error Detection and Medium Access Control. Ethernet and Routing Protocols. IP Addressing, IPv4 and CIDR. ARP, DHCP, ICMP and NAT. TCP, UDP and Congestion Control. DNS, HTTP, FTP, SMTP and Email." },
+            { subject: "General Aptitude", topics: "Verbal Aptitude. Quantitative Aptitude. Analytical Aptitude. Spatial Aptitude." },
           ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for GATE CS 2029", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation", "Aspirants who want a clear and organized study plan"],
-          outcome: ["Strong conceptual clarity across all subjects", "Improved problem-solving ability", "Familiarity with GATE exam patterns", "A structured approach to preparation"],
-
+          features: ["600+ hours of recorded lectures", "Topic-wise structured recorded lectures", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE Previous Year Questions (PYQs) with detailed explanations", "10,000+ practice questions", "140+ tests, including topic, subject, multi-subject, and grand tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class"],
+          whoIsFor: ["Students preparing for GATE CS 2029", "College students balancing academics and GATE preparation", "Students starting their GATE preparation early", "Aspirants seeking comprehensive subject-wise preparation", "Students aiming to improve conceptual clarity and problem-solving skills", "Aspirants looking for a structured and organized preparation strategy"],
+          outcome: ["Strong conceptual clarity across all GATE CS subjects", "Improved problem-solving ability", "Familiarity with GATE exam patterns", "Confidence in solving exam-level questions", "Better accuracy, speed, and time management", "A structured approach to preparation and revision"],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
-      {
-        id: 8, tag: "COMBO · GATE 2029", title: "GATE CS & DA Core 2029",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs+da 2029 core.jpg",
-        link: "https://voujhg.courses.store/834702?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Combo"],
-        price: "28,999", originalPrice: "45,000", discount: "36", color: "accent",
-        details: {
-          overview: "Gate CS & DA Core is a comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach. The course provides strong conceptual understanding across both CS and DA subjects, supported by regular practice and evaluation, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Core Data Science and AI concepts required for GATE DA", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete CS & DA Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering both CS and DA syllabi", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for both GATE CS and DA 2029", "Aspirants who want maximum flexibility across both papers", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation"],
-          outcome: ["Strong conceptual clarity across all CS and DA subjects", "Improved problem-solving ability for both papers", "Familiarity with GATE exam patterns for CS and DA", "A structured approach to preparation"],
-
-        },
-      },
+      { id: 8, ...CS_DA_CORE_2029 },
       {
         id: 9, tag: "MOST POPULAR · GATE 2029", title: "GATE CS Core Plus 2029",
-        subtitle: "Prof Ravindrababu Ravula · Syed Peera Saheb",
-        image: "/courses/gate cs 2029 core plus.jpg",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-cs-core-plus-2029-v2.jpg",
         link: "https://voujhg.courses.store/834713?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "GATE CS + Crack FAANG. Includes complete GATE preparation along with Data Structures, Algorithms, Java programming and LeetCode problem solving.",
-        highlights: ["Complete GATE CS Prep", "DSA with Java", "LeetCode Problems"],
-        price: "24,999", originalPrice: "35,000", discount: "29", color: "accent",
+        description: "A comprehensive and enhanced preparation program designed for serious GATE Computer Science 2029 aspirants who want complete syllabus coverage along with extensive practice, evaluation, and exam-oriented preparation.",
+        highlights: ["Complete GATE Computer Science syllabus coverage", "Topic-wise, subject-wise, and full-length mock tests", "GATE Test Series included in the course"],
+        price: "20,000", originalPrice: "0", discount: "0", color: "accent",
         details: {
-          overview: "Gate CS Core Plus for GATE CS 2029 is a comprehensive recorded, self-paced program designed to combine complete GATE syllabus coverage with practical programming skills and structured preparation. Along with GATE preparation, this program also builds strong foundations in Algorithms, Data Structures, Java programming, and problem-solving through LeetCode, ensuring that your learning is both exam-focused and application-oriented.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum for brainstorming of sessions", "Integrated learning of GATE subjects, DSA, Java, and LeetCode", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Strong understanding of core Computer Science subjects", "Practical knowledge of Data Structures and Algorithms", "Java programming skills for problem-solving", "Experience in solving problems on LeetCode", "Improved accuracy and speed for GATE-level questions", "A structured and consistent preparation approach"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          ...CRACK_FAANG_TRACK,
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Analysis — Previous Year Questions with proper approach", "Coding Practice & Problem Solving — Regular sessions to strengthen DSA and coding", "High-Quality Practice Sets — Curated questions for GATE and concept strengthening", "Weekly quizzes, tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes", "Complete GATE CS syllabus coverage", "100+ hours of DSA + Java + LeetCode recorded sessions", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to discussion forum"],
-          whoIsFor: ["Students preparing for GATE CS 2029", "Those who want both GATE preparation and coding skills", "College students balancing academics, placements, and GATE", "Aspirants looking for a structured and practical approach", "People preparing for interviews of product based companies"],
-          outcome: ["Strong conceptual clarity across all GATE CS subjects", "Solid foundation in Data Structures and Algorithms", "Practical coding experience using Java", "Confidence in solving problems on LeetCode", "A structured and consistent preparation approach"],
+          overview: "The course focuses on developing strong conceptual foundations, improving problem-solving abilities, and building the confidence required to tackle GATE-level questions through a structured and consistent learning approach.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.\n\nComplete GATE Computer Science syllabus coverage.",
+          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+          features: ["Topic-wise structured recorded lectures", "Complete GATE Computer Science syllabus coverage", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE Previous Year Questions (PYQs) with detailed explanations", "Extensive practice questions", "Topic-wise, subject-wise, and full-length mock tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class"],
+          whoIsFor: ["Students preparing for GATE CS 2029", "College students balancing academics and GATE preparation", "Students starting their GATE preparation early", "Aspirants seeking comprehensive subject-wise preparation", "Students aiming to strengthen conceptual clarity and problem-solving skills", "Aspirants looking for structured preparation with regular evaluation"],
+          outcome: ["Strong conceptual clarity across all GATE CS subjects", "Improved analytical and problem-solving abilities", "Familiarity with GATE exam patterns", "Confidence in solving exam-level questions", "Better accuracy, speed, and time management", "A systematic approach to preparation, practice, and revision"],
+          refundPolicy: NO_REFUND_TEXT,
+        },
+      },
+      {
+        id: 16, tag: "GATE 2030", title: "GATE CS Core 2030",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-cs-core-2030-v2.jpg",
+        link: "https://voujhg.courses.store/938453?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
+        description: "A comprehensive program designed for serious GATE Computer Science 2030 aspirants who want a structured, consistent, and result-oriented preparation experience. The course focuses on complete syllabus preparation through conceptual learning, regular practice, problem-solving, and exam-oriented guidance.",
+        highlights: ["600+ hours of recorded lectures", "10,000+ practice questions", "GATE Test Series included in the course"],
+        price: "20,000", originalPrice: "0", discount: "0", color: "dark",
+        details: {
+          overview: "Recorded content will be available.\n\nGATE Test Series is included in the course.\n\nGATE CS Core 2030 is designed to provide complete syllabus coverage through well-structured lectures, regular practice, and continuous evaluation.\n\nThe program focuses on developing:\n• Strong conceptual understanding\n• Problem-solving ability\n• Familiarity with GATE-level questions\n• Accuracy, speed, and exam temperament\n• A disciplined and organized preparation strategy",
+          format: ["Recorded lectures with topic-wise structured delivery", "Live doubt-solving sessions", "Discussion Forum group for continuous discussion and academic support", "Lecture notes provided after every class for revision", "Regular practice and evaluation to strengthen conceptual understanding"],
+          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+          features: ["600+ hours of recorded lectures", "Topic-wise structured recorded lectures", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE PYQs with detailed explanations", "10,000+ practice questions", "140+ tests, including topic, subject, multi-subject, and grand tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class"],
+          whoIsFor: ["Students preparing for GATE CS 2030", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation", "Aspirants seeking comprehensive subject-wise preparation", "Students aiming to improve conceptual clarity and problem-solving skills", "Aspirants who want a clear and organized study plan"],
+          outcome: ["Strong conceptual clarity across all GATE CS subjects", "Improved problem-solving ability", "Familiarity with GATE examination patterns", "Confidence in solving exam-level questions", "Better accuracy, speed, and time management", "A structured approach to preparation and revision"],
+          refundPolicy: NO_REFUND_TEXT,
+        },
+      },
+      { id: 17, ...CS_DA_CORE_2030 },
+      {
+        id: 18, tag: "CORE PLUS · GATE 2030", title: "GATE CS Core Plus 2030",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-cs-core-plus-2030-v2.jpg",
+        link: "https://voujhg.courses.store/938455?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
+        description: "A comprehensive program designed for serious GATE Computer Science 2030 aspirants who want complete GATE preparation along with practical coding skills in Data Structures & Algorithms (DSA), Python, and LeetCode problem-solving.",
+        highlights: ["600+ hours of recorded GATE CS lectures", "100+ hours of DSA + Python + LeetCode recorded lectures", "GATE Test Series included in the course"],
+        price: "25,000", originalPrice: "0", discount: "0", color: "accent",
+        details: {
+          overview: "The course combines conceptual learning, structured GATE preparation, coding practice, and problem-solving to build both exam-oriented knowledge and industry-relevant programming skills.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.\n\nThe program is designed to help students develop:\n• Strong conceptual understanding across core Computer Science subjects\n• Practical problem-solving ability using DSA and Python\n• Confidence in solving LeetCode problems\n• Logical thinking and algorithmic problem-solving skills\n• Accuracy, speed, and exam temperament\n• A disciplined and organized preparation strategy",
+          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming in C", "Data Structures & Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude"],
+          customSections: [{ title: "Programming and Placement Preparation", items: ["Python Programming", "Data Structures & Algorithms", "LeetCode Problem Solving", "Logical and Analytical Problem-Solving", "Coding Interview Preparation"] }],
+          features: ["600+ hours of recorded GATE CS lectures", "100+ hours of DSA + Python + LeetCode recorded lectures", "Recorded topic-wise structured lectures", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE PYQs with detailed explanations", "10,000+ practice questions", "140+ tests, including topic, subject, multi-subject, and grand tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class", "Job assistance based on mock test performance"],
+          whoIsFor: ["Students preparing for GATE CS 2030", "Aspirants who want both GATE preparation and practical coding skills", "College students balancing academics, placements, and GATE preparation", "Working professionals looking for structured preparation", "Students preparing for coding interviews and product-based companies", "Aspirants aiming to strengthen their technical and problem-solving skills"],
+          outcome: ["Strong conceptual clarity across GATE CS subjects", "A solid foundation in Data Structures & Algorithms", "Practical coding experience using Python", "Improved logical and algorithmic thinking", "Confidence in solving LeetCode problems", "Familiarity with GATE examination patterns", "Better coding and problem-solving abilities for technical interviews", "Improved accuracy, speed, and time management", "A structured and consistent preparation approach for both GATE and placements"],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
     ],
@@ -1085,294 +596,121 @@ const CATEGORIES = [
     count: 9,
     courses: [
       {
-        id: 101, tag: "GATE 2027", title: "GATE DA Core 2027",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate da 2027 core.jpg",
-        link: "https://voujhg.courses.store/834712?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed for serious GATE DA aspirants who want a structured, consistent, and well-guided preparation experience.",
-        highlights: ["Complete GATE DA Syllabus", "Recorded · Self-Paced", "Structured Approach"],
-        price: "9,999", originalPrice: "15,000", discount: "34", color: "dark",
-        details: {
-          overview: "This course is built to cover the entire GATE Data Science & AI syllabus through a carefully structured self-paced learning process. Each subject is taught with emphasis on strong conceptual understanding, clarity in problem-solving, and alignment with GATE exam patterns. The goal is not just coverage, but meaningful learning and steady progress throughout the preparation cycle.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Continuous academic support via discussion forum", "Lecture notes of every class will be provided after every class"],
-          whatYouLearn: ["Clear understanding of core Data Science and AI concepts", "Ability to approach and solve GATE-level problems confidently", "Improved accuracy, speed, and exam temperament", "A well-defined preparation flow from start to finish"],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a logical sequence ensuring continuity and depth", "Complete Syllabus Coverage — All subjects covered with focus on GATE relevance", "Practice After Every Lecture — Assignments to reinforce concepts and improve application", "GATE PYQs with Detailed Solutions — Previous Year Questions with complete explanation", "High-Quality Practice Sets — Curated questions for additional exposure", "Dedicated Doubt Resolution — Discussion forum and ongoing support", "Revision Support — Compact and focused revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering the complete syllabus", "Weekly tests and DPPs for continuous practice", "Full-length test series for exam-level preparation", "Weekly problem-solving video sessions", "Comprehensive practice material and PYQ coverage", "Revision modules for quick and effective review"],
-          whoIsFor: ["Students preparing seriously for GATE DA 2027", "College students balancing academics with GATE preparation", "Working professionals looking for a structured and guided approach"],
-          outcome: ["Strong conceptual clarity across all subjects", "Confidence in solving a wide range of GATE-level problems", "Familiarity with exam patterns and question types", "A disciplined and structured preparation approach"],
-        },
-      },
-      {
-        id: 102, tag: "COMBO · GATE 2027", title: "GATE CS & DA Core 2027",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs+da 2027 core.jpg",
-        link: "https://voujhg.courses.store/834704?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Combo"],
-        price: "16,999", originalPrice: "25,000", discount: "33", color: "accent",
-        details: {
-          overview: "Gate CS & DA Core is a comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach. The course provides strong conceptual understanding across both CS and DA subjects, supported by regular practice and evaluation, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Core Data Science and AI concepts required for GATE DA", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete CS & DA Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering both CS and DA syllabi", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for both GATE CS and DA 2027", "Aspirants who want maximum flexibility across both papers", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation"],
-          outcome: ["Strong conceptual clarity across all CS and DA subjects", "Improved problem-solving ability for both papers", "Familiarity with GATE exam patterns for CS and DA", "A structured approach to preparation"],
-
-        },
-      },
-      {
-        id: 103, tag: "PREMIUM · MENTORSHIP · GATE 2027", title: "GATE DA 2027 – Core Plus",
-        subtitle: "Prof Ravindrababu Ravula · Sri Harsha Achyunthuni",
-        image: "/courses/gate-da-2027-core-plus.jpg",
-        link: "https://voujhg.courses.store/834709?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "GATE DA + Crack FAANG. Includes everything in Core + personalized 1:1 mentorship and performance tracking.",
-        highlights: ["Everything in DA Core", "1:1 Personalized Mentorship", "Performance Tracking"],
-        price: "14,999", originalPrice: "25,000", discount: "40", color: "dark",
-        details: {
-          overview: "Gate DA Core Plus is a comprehensive recorded, self-paced program designed to combine complete GATE syllabus coverage with industry oriented courses, personalized mentorship and guided preparation. Along with structured classes, this program provides individual support, planning, and continuous feedback, ensuring that your preparation remains consistent, focused, and aligned with your goals throughout the journey.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion forum for continuous interaction", "Dedicated 1:1 mentorship with regular check-ins", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Strong understanding of all GATE DA subjects", "Personalized preparation strategy", "Improved problem-solving ability with continuous feedback", "Disciplined and consistent preparation approach"],
-
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          ...CRACK_FAANG_TRACK,
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Analysis — Previous Year Questions with proper explanation", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, tests and DPPs", "Full-length test series", "Compact revision modules for efficient revision"],
-          whatYouGet: ["600+ hours of recorded classes", "Weekly tests and structured practice", "Full-length test series for exam-level preparation", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Personalized mentorship and performance guidance"],
-          whoIsFor: ["Students who want structured preparation along with personal guidance", "Aspirants looking for continuous feedback and improvement tracking", "Those who prefer a planned and disciplined approach", "Students aiming for consistent progress throughout preparation", "Students and Professionals who are looking for job in AIML domain"],
-          outcome: ["Strong conceptual clarity across all subjects", "A personalized and structured preparation approach", "Improved problem-solving ability and accuracy", "Consistent and measurable progress"],
-        },
-      },
-      {
         id: 104, tag: "GATE 2028", title: "GATE DA Core 2028",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate da 2028 core.jpg",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-da-core-2028-v2.jpg",
         link: "https://voujhg.courses.store/834711?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed for serious GATE DA aspirants who want a structured, consistent, and well-guided preparation.",
-        highlights: ["Complete GATE DA Syllabus", "Recorded · Self-Paced", "Early Bird Advantage"],
-        price: "14,999", originalPrice: "25,000", discount: "41", color: "dark",
+        description: "A comprehensive program designed for serious GATE DA aspirants who want a structured, consistent, and well-guided preparation experience.",
+        highlights: ["Complete Syllabus Coverage", "GATE PYQs with Detailed Solutions", "GATE Test Series is included in the course"],
+        price: "10,000", originalPrice: "0", discount: "0", color: "dark",
         details: {
-          overview: "This course is built to cover the entire GATE Data Science & AI syllabus through a carefully structured self-paced learning process. Each subject is taught with emphasis on strong conceptual understanding, clarity in problem-solving, and alignment with GATE exam patterns. The goal is not just coverage, but meaningful learning and steady progress throughout the preparation cycle.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Continuous academic support via discussion forum", "Lecture notes of every class will be provided after every class"],
+          overview: "Recorded content will be available.\n\nGATE Test Series is included in the course.\n\nThis course is built to cover the entire GATE Data Science & AI syllabus through a carefully structured learning process.\n\nEach subject is taught with emphasis on:\n• Strong conceptual understanding\n• Clarity in problem-solving\n• Alignment with GATE exam patterns\n\nThe goal is not just coverage, but meaningful learning and steady progress throughout the preparation cycle.\n\nThe learning process is designed to be engaging, consistent, and easy to follow.",
+          format: ["Recorded lectures with topic-wise structured delivery", "Interactive doubt-solving sessions", "Continuous academic support via discussion forum", "Lecture notes of every class will be provided after every class."],
           whatYouLearn: ["Clear understanding of core Data Science and AI concepts", "Ability to approach and solve GATE-level problems confidently", "Improved accuracy, speed, and exam temperament", "A well-defined preparation flow from start to finish"],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a logical sequence ensuring continuity and depth", "Complete Syllabus Coverage — All subjects covered with focus on GATE relevance", "Practice After Every Lecture — Assignments to reinforce concepts and improve application", "GATE PYQs with Detailed Solutions — Previous Year Questions with complete explanation", "High-Quality Practice Sets — Curated questions for additional exposure", "Dedicated Doubt Resolution — Discussion forum and ongoing support", "Revision Support — Compact and focused revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering the complete syllabus", "Weekly tests and DPPs for continuous practice", "Full-length test series for exam-level preparation", "Weekly problem-solving video sessions", "Comprehensive practice material and PYQ coverage", "Revision modules for quick and effective review"],
-          whoIsFor: ["Students preparing seriously for GATE DA 2028", "College students balancing academics with GATE preparation", "Working professionals looking for a structured and guided approach"],
-          outcome: ["Strong conceptual clarity across all subjects", "Confidence in solving a wide range of GATE-level problems", "Familiarity with exam patterns and question types", "A disciplined and structured preparation approach"],
+          daSubjects: ["Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming, Data Structures and Algorithms", "Database Management and Warehousing"],
+          features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — All subjects are covered comprehensively with a focus on relevance to the GATE examination.", "Practice After Every Lecture — Each session is followed by assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with complete explanation, helping you understand patterns and expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help you revise efficiently closer to the exam."],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
+      { id: 105, ...CS_DA_CORE_2028 },
       {
-        id: 105, tag: "COMBO · GATE 2028", title: "GATE CS & DA Core 2028",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs+da 2028 core.jpg",
-        link: "https://voujhg.courses.store/courses/834703",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Combo"],
-        price: "22,999", originalPrice: "35,000", discount: "35", color: "accent",
-        details: {
-          overview: "Gate CS & DA Core is a comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach. The course provides strong conceptual understanding across both CS and DA subjects, supported by regular practice and evaluation, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Core Data Science and AI concepts required for GATE DA", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete CS & DA Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering both CS and DA syllabi", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for both GATE CS and DA 2028", "Aspirants who want maximum flexibility across both papers", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation"],
-          outcome: ["Strong conceptual clarity across all CS and DA subjects", "Improved problem-solving ability for both papers", "Familiarity with GATE exam patterns for CS and DA", "A structured approach to preparation"],
-
-        },
-      },
-      {
-        id: 106, tag: "PREMIUM · MENTORSHIP · GATE 2028", title: "GATE DA 2028 – Core Plus",
-        subtitle: "Prof Ravindrababu Ravula · Sri Harsha Achyunthuni",
-        image: "/courses/gate-da-2028-core-plus.jpg",
+        id: 106, tag: "PREMIUM · GATE 2028", title: "GATE DA 2028 Core Plus",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-da-core-plus-2028-v2.jpg",
         link: "https://voujhg.courses.store/834708?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "GATE DA + Crack FAANG. Includes everything in Core + personalized 1:1 mentorship and performance tracking.",
-        highlights: ["Everything in DA Core", "1:1 Personalized Mentorship", "Performance Tracking"],
-        price: "19,999", originalPrice: "35,000", discount: "43", color: "dark",
+        description: "A comprehensive program designed for serious GATE DA aspirants who want a structured, consistent, and well-guided preparation experience.",
+        highlights: ["Complete Syllabus Coverage", "GATE PYQs with Detailed Solutions", "GATE Test Series is included in the course"],
+        price: "15,000", originalPrice: "0", discount: "0", color: "dark",
         details: {
-          overview: "Gate DA Core Plus is a comprehensive recorded, self-paced program designed to combine complete GATE syllabus coverage with industry oriented courses, personalized mentorship and guided preparation. Along with structured classes, this program provides individual support, planning, and continuous feedback, ensuring that your preparation remains consistent, focused, and aligned with your goals throughout the journey.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion forum for continuous interaction", "Dedicated 1:1 mentorship with regular check-ins", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Strong understanding of all GATE DA subjects", "Personalized preparation strategy", "Improved problem-solving ability with continuous feedback", "Disciplined and consistent preparation approach"],
-
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          ...CRACK_FAANG_TRACK,
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Analysis — Previous Year Questions with proper explanation", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, tests and DPPs", "Full-length test series", "Compact revision modules for efficient revision"],
-          whatYouGet: ["600+ hours of recorded classes", "Weekly tests and structured practice", "Full-length test series for exam-level preparation", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Personalized mentorship and performance guidance"],
-          whoIsFor: ["Students who want structured preparation along with personal guidance", "Aspirants looking for continuous feedback and improvement tracking", "Those who prefer a planned and disciplined approach", "Students aiming for consistent progress throughout preparation", "Students and Professionals who are looking for job in AIML domain"],
-          outcome: ["Strong conceptual clarity across all subjects", "A personalized and structured preparation approach", "Improved problem-solving ability and accuracy", "Consistent and measurable progress"],
+          overview: "Recorded content will be available.\n\nGATE Test Series is included in the course.\n\nThis course is built to cover the entire GATE Data Science & AI syllabus through a carefully structured learning process.\n\nEach subject is taught with emphasis on:\n• Strong conceptual understanding\n• Clarity in problem-solving\n• Alignment with GATE exam patterns\n\nThe goal is not just coverage, but meaningful learning and steady progress throughout the preparation cycle.\n\nThe learning process is designed to be engaging, consistent, and easy to follow.",
+          format: ["Recorded lectures with topic-wise structured delivery", "Interactive doubt-solving sessions", "Continuous academic support via discussion forum", "Lecture notes of every class will be provided after every class."],
+          whatYouLearn: ["Clear understanding of core Data Science and AI concepts", "Ability to approach and solve GATE-level problems confidently", "Improved accuracy, speed, and exam temperament", "A well-defined preparation flow from start to finish"],
+          daSubjects: ["Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming, Data Structures and Algorithms", "Database Management and Warehousing"],
+          features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — All subjects are covered comprehensively with a focus on relevance to the GATE examination.", "Practice After Every Lecture — Each session is followed by assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with complete explanation, helping you understand patterns and expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help you revise efficiently closer to the exam."],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
       {
         id: 107, tag: "GATE 2029", title: "GATE DA Core 2029",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate da 2029 core.jpg",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-da-core-2029-v2.jpg",
         link: "https://voujhg.courses.store/834710?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed for serious GATE DA aspirants who want a structured, consistent, and well-guided preparation.",
-        highlights: ["Complete GATE DA Syllabus", "Recorded · Self-Paced", "Maximum Prep Time"],
-        price: "19,999", originalPrice: "35,000", discount: "43", color: "dark",
+        description: "A comprehensive preparation program designed for serious GATE Data Science & Artificial Intelligence (DA) 2029 aspirants who want structured, consistent, and result-oriented preparation. The course focuses on building strong mathematical and computational foundations, developing analytical thinking, and mastering the concepts required for GATE DA.",
+        highlights: ["Complete GATE DA syllabus coverage", "Full-length GATE mock tests", "GATE Test Series included in the course"],
+        price: "15,000", originalPrice: "0", discount: "0", color: "dark",
         details: {
-          overview: "This course is built to cover the entire GATE Data Science & AI syllabus through a carefully structured self-paced learning process. Each subject is taught with emphasis on strong conceptual understanding, clarity in problem-solving, and alignment with GATE exam patterns. The goal is not just coverage, but meaningful learning and steady progress throughout the preparation cycle.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Continuous academic support via discussion forum", "Lecture notes of every class will be provided after every class"],
-          whatYouLearn: ["Clear understanding of core Data Science and AI concepts", "Ability to approach and solve GATE-level problems confidently", "Improved accuracy, speed, and exam temperament", "A well-defined preparation flow from start to finish"],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a logical sequence ensuring continuity and depth", "Complete Syllabus Coverage — All subjects covered with focus on GATE relevance", "Practice After Every Lecture — Assignments to reinforce concepts and improve application", "GATE PYQs with Detailed Solutions — Previous Year Questions with complete explanation", "High-Quality Practice Sets — Curated questions for additional exposure", "Dedicated Doubt Resolution — Discussion forum and ongoing support", "Revision Support — Compact and focused revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering the complete syllabus", "Weekly tests and DPPs for continuous practice", "Full-length test series for exam-level preparation", "Weekly problem-solving video sessions", "Comprehensive practice material and PYQ coverage", "Revision modules for quick and effective review"],
-          whoIsFor: ["Students preparing seriously for GATE DA 2029", "College students balancing academics with GATE preparation", "Working professionals looking for a structured and guided approach"],
-          outcome: ["Strong conceptual clarity across all subjects", "Confidence in solving a wide range of GATE-level problems", "Familiarity with exam patterns and question types", "A disciplined and structured preparation approach"],
+          overview: "The program provides systematic syllabus coverage through conceptual learning, problem-solving, regular practice, and exam-oriented guidance.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nClasses are conducted through recorded lectures with topic-wise structured delivery, interactive doubt-solving sessions, and continuous academic support through discussion forums. Lecture notes are provided after every class to support revision and long-term retention.\n\nComplete GATE Data Science & Artificial Intelligence syllabus coverage.",
+          daSubjects: ["Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming, Data Structures & Algorithms", "Database Management Systems", "Machine Learning", "Artificial Intelligence", "General Aptitude"],
+          features: ["Topic-wise structured recorded lectures", "Complete GATE DA syllabus coverage", "Weekly tests, quizzes, and DPPs", "GATE Test Series included in the course", "Weekly live problem-solving sessions", "GATE Previous Year Questions (PYQs) with detailed explanations", "Extensive practice questions", "Topic-wise and subject-wise tests", "Full-length GATE mock tests", "High-quality curated assignments", "Compact revision modules", "Student discussion forum for continuous support", "Lecture notes after every class"],
+          whoIsFor: ["Students preparing for GATE DA 2029", "Computer Science and Engineering students", "Students interested in Data Science and Artificial Intelligence", "College students starting their GATE preparation early", "Aspirants seeking comprehensive subject-wise preparation", "Students aiming to strengthen mathematical, analytical, and programming skills"],
+          outcome: ["Strong conceptual clarity across all GATE DA subjects", "Improved mathematical and analytical abilities", "Strong programming and problem-solving skills", "Understanding of Machine Learning and Artificial Intelligence concepts", "Familiarity with GATE DA exam patterns", "Better accuracy, speed, and time management", "A structured approach to preparation, practice, and revision"],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
+      { id: 108, ...CS_DA_CORE_2029 },
       {
-        id: 108, tag: "COMBO · GATE 2029", title: "GATE CS & DA Core 2029",
-        subtitle: "Prof Ravindrababu Ravula",
-        image: "/courses/gate cs+da 2029 core.jpg",
-        link: "https://voujhg.courses.store/834702?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "A comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach to learning and practice.",
-        highlights: ["Complete CS + DA Syllabus", "Recorded · Self-Paced", "Best Value Combo"],
-        price: "28,999", originalPrice: "45,000", discount: "36", color: "accent",
-        details: {
-          overview: "Gate CS & DA Core is a comprehensive recorded, self-paced program designed to cover the complete GATE Computer Science and Data Analytics syllabus with a structured and consistent approach. The course provides strong conceptual understanding across both CS and DA subjects, supported by regular practice and evaluation, helping you progress steadily throughout your preparation.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion Forum group for continuous discussion and support", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Core Computer Science subjects required for GATE", "Core Data Science and AI concepts required for GATE DA", "Application of concepts through problem-solving", "Approach to solving exam-level questions", "Techniques to improve accuracy and speed"],
-          subjects: ["Engineering Mathematics", "Digital Logic", "Computer Organization & Architecture", "Programming & Data Structures", "Algorithms", "Theory of Computation", "Compiler Design", "Operating Systems", "Databases", "Computer Networks", "General Aptitude"],
-          csSyllabus: [
-            { subject: "Engineering Mathematics", topics: "Discrete Mathematics: Propositional and first order logic, sets, relations, functions, partial orders and lattices, monoids, groups, graphs (connectivity, matching, colouring), combinatorics (counting, recurrence relations, generating functions). Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, maxima and minima, mean value theorem, integration. Probability and Statistics: Random variables, uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode and standard deviation, conditional probability and Bayes theorem." },
-            { subject: "Digital Logic", topics: "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)." },
-            { subject: "Computer Organization & Architecture", topics: "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline hazards. Memory hierarchy: cache, main memory and secondary storage; I/O interface (interrupt and DMA mode)." },
-            { subject: "Programming & Data Structures", topics: "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs." },
-            { subject: "Algorithms", topics: "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide-and-conquer. Graph traversals, minimum spanning trees, shortest paths." },
-            { subject: "Theory of Computation", topics: "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability." },
-            { subject: "Compiler Design", topics: "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimization, data flow analyses: constant propagation, liveness analysis, common sub-expression elimination." },
-            { subject: "Operating Systems", topics: "System calls, processes, threads, inter-process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems." },
-            { subject: "Databases", topics: "ER-model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control." },
-            { subject: "Computer Networks", topics: "Concept of layering: OSI and TCP/IP Protocol Stacks; basics of packet, circuit and virtual circuit-switching; Data link layer: framing, error detection, Medium Access Control, Ethernet bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing, IPv4, CIDR notation, basics of IP support protocols (ARP, DHCP, ICMP), NAT; Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email." },
-          ],
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
-          ],
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete CS & DA Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Explanation — Previous Year Questions with complete analysis", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, weekly tests and DPPs", "Full-length test series", "Compact revision modules"],
-          whatYouGet: ["600+ hours of recorded classes covering both CS and DA syllabi", "Weekly tests and structured practice", "Full-length test series", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Access to student discussion forum"],
-          whoIsFor: ["Students preparing for both GATE CS and DA 2029", "Aspirants who want maximum flexibility across both papers", "College students balancing academics and GATE preparation", "Working professionals looking for structured preparation"],
-          outcome: ["Strong conceptual clarity across all CS and DA subjects", "Improved problem-solving ability for both papers", "Familiarity with GATE exam patterns for CS and DA", "A structured approach to preparation"],
-
-        },
-      },
-      {
-        id: 109, tag: "PREMIUM · MENTORSHIP · GATE 2029", title: "GATE DA 2029 – Core Plus",
-        subtitle: "Prof Ravindrababu Ravula · Sri Harsha Achyunthuni",
-        image: "/courses/gate-da-2029-core-plus.jpg",
+        id: 109, tag: "PREMIUM · GATE 2029", title: "GATE DA 2029 Core Plus",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-da-core-plus-2029-v2.jpg",
         link: "https://voujhg.courses.store/834707?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
-        description: "GATE DA + Crack FAANG. Includes everything in Core + personalized 1:1 mentorship and performance tracking.",
-        highlights: ["Everything in DA Core", "1:1 Personalized Mentorship", "Performance Tracking"],
-        price: "24,999", originalPrice: "45,000", discount: "44", color: "dark",
+        description: "A comprehensive and enhanced preparation program designed for serious GATE Data Science and Artificial Intelligence (DA) 2029 aspirants. The course aims to provide complete syllabus coverage through structured lectures, conceptual learning, extensive practice, problem-solving, and continuous evaluation.",
+        highlights: ["Complete Syllabus Coverage", "Java Programming and DSA", "GATE Test Series is included in the course"],
+        price: "20,000", originalPrice: "0", discount: "0", color: "dark",
         details: {
-          overview: "Gate DA Core Plus is a comprehensive recorded, self-paced program designed to combine complete GATE syllabus coverage with industry oriented courses, personalized mentorship and guided preparation. Along with structured classes, this program provides individual support, planning, and continuous feedback, ensuring that your preparation remains consistent, focused, and aligned with your goals throughout the journey.",
-          format: ["Structured recorded video lectures, topic-wise", "Doubt-solving support via the discussion forum", "Discussion forum for continuous interaction", "Dedicated 1:1 mentorship with regular check-ins", "Lecture notes will be provided after every lecture for revision"],
-          whatYouLearn: ["Strong understanding of all GATE DA subjects", "Personalized preparation strategy", "Improved problem-solving ability with continuous feedback", "Disciplined and consistent preparation approach"],
-
-          syllabus: [
-            { subject: "Probability and Statistics", topics: "Counting (permutation and combinations), probability axioms, sample space, events, independent events, mutually exclusive events, marginal, conditional and joint probability, Bayes Theorem, conditional expectation and variance, mean, median, mode and standard deviation, correlation and covariance, random variables, discrete random variables and probability mass functions, uniform, Bernoulli, binomial distribution, continuous random variables and probability distribution function, uniform, exponential, Poisson, normal, standard normal, t-distribution, chi-squared distributions, cumulative distribution function, conditional PDF, Central limit theorem, confidence interval, z-test, t-test, chi-squared test." },
-            { subject: "Linear Algebra", topics: "Vector space, subspaces, linear dependence and independence of vectors, matrices, projection matrix, orthogonal matrix, idempotent matrix, partition matrix and their properties, quadratic forms, systems of linear equations and solutions, Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition." },
-            { subject: "Calculus and Optimization", topics: "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable." },
-            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python, basic data structures: stacks, queues, linked lists, trees, hash tables; search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort; divide and conquer: mergesort, quicksort; introduction to graph theory; basic graph algorithms: traversals and shortest path." },
-            { subject: "Database Management and Warehousing", topics: "ER-model, relational model: relational algebra, tuple calculus, SQL, integrity constraints, normal form, file organization, indexing, data types, data transformation such as normalization, discretization, sampling, compression; data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations." },
-            { subject: "Machine Learning", topics: "Supervised Learning: regression and classification problems, simple linear regression, multiple linear regression, ridge regression, logistic regression, k-nearest neighbour, naive Bayes classifier, linear discriminant analysis, support vector machine, decision trees, bias-variance trade-off, cross-validation methods (LOO, k-folds), multi-layer perceptron, feed-forward neural network. Unsupervised Learning: clustering algorithms, k-means/k-medoid, hierarchical clustering, top-down, bottom-up: single-linkage, multiple-linkage, dimensionality reduction, principal component analysis." },
-            { subject: "AI", topics: "Search: informed, uninformed, adversarial; logic: propositional, predicate; reasoning under uncertainty — conditional independence representation, exact inference through variable elimination, and approximate inference through sampling." },
+          overview: "The program focuses on developing strong mathematical foundations, programming skills, analytical thinking, and problem-solving abilities required to excel in the GATE DA examination.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nGATE DA Core Plus is designed to provide comprehensive syllabus coverage through well-structured lectures, regular practice, and continuous evaluation.\n\nThe focus is on building:\n• Strong conceptual understanding across all DA subjects\n• Mathematical and statistical foundations\n• Programming and computational skills\n• Problem-solving and analytical abilities\n• Familiarity with GATE-level questions\n• A disciplined and organized preparation strategy\n\nThe course follows a structured learning flow, helping students progress steadily throughout their preparation.\n\nThe learning experience is designed to be simple to follow and consistent over time.",
+          format: ["Recorded lectures with topic-wise structured delivery", "Live doubt-solving sessions", "Discussion Forum group for continuous discussion and academic support", "Lecture notes provided after every lecture for revision", "Regular practice assignments and evaluation", "Additional programming and problem-solving practice"],
+          whatYouLearn: ["Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming in Python", "Data Structures and Algorithms", "Database Management and Warehousing", "Machine Learning", "Artificial Intelligence", "Java programming fundamentals", "Data Structures and Algorithms using Java", "Application of concepts through practical problem-solving", "Approaches to solving GATE-level questions", "Techniques to improve accuracy and speed"],
+          daSyllabus: [
+            { subject: "Probability and Statistics", topics: "Counting. Probability. Conditional Probability. Bayes Theorem. Random Variables. Common Probability Distributions. Descriptive Statistics. Correlation and Regression." },
+            { subject: "Linear Algebra", topics: "Vector Spaces. Matrices and Determinants. Systems of Linear Equations. Eigenvalues and Eigenvectors. Matrix Factorization." },
+            { subject: "Calculus and Optimization", topics: "Limits and Continuity. Differentiation. Integration. Maxima and Minima. Optimization Techniques." },
+            { subject: "Programming, Data Structures and Algorithms", topics: "Programming in Python. Basic Programming Concepts. Recursion. Arrays, Stacks and Queues. Linked Lists. Trees and Graphs. Searching and Sorting. Algorithm Analysis." },
+            { subject: "Database Management and Warehousing", topics: "Database Concepts. Relational Model. SQL. Relational Algebra. Functional Dependencies. Normalization. Transactions. Data Warehousing Concepts." },
+            { subject: "Machine Learning", topics: "Supervised Learning. Unsupervised Learning. Regression. Classification. Decision Trees. Support Vector Machines. Clustering. Model Evaluation. Bias-Variance Trade-off." },
+            { subject: "Artificial Intelligence", topics: "Search Algorithms. Heuristic Search. Knowledge Representation. Reasoning. Basic AI Techniques." },
+            { subject: "General Aptitude", topics: "Verbal Aptitude. Quantitative Aptitude. Analytical Aptitude. Spatial Aptitude." },
           ],
-          ...CRACK_FAANG_TRACK,
-          features: ["Structured Concept Delivery — Topics taught in a clear and logical sequence", "Complete Syllabus Coverage — All subjects covered with exam-focused approach", "Practice After Every Lecture — Assignments with detailed solutions", "GATE PYQs with Analysis — Previous Year Questions with proper explanation", "High-Quality Practice Sets — Curated questions to strengthen problem-solving", "Weekly quizzes, tests and DPPs", "Full-length test series", "Compact revision modules for efficient revision"],
-          whatYouGet: ["600+ hours of recorded classes", "Weekly tests and structured practice", "Full-length test series for exam-level preparation", "Weekly problem-solving video sessions", "Complete PYQ and practice coverage", "Compact revision modules", "Personalized mentorship and performance guidance"],
-          whoIsFor: ["Students who want structured preparation along with personal guidance", "Aspirants looking for continuous feedback and improvement tracking", "Those who prefer a planned and disciplined approach", "Students aiming for consistent progress throughout preparation", "Students and Professionals who are looking for job in AIML domain"],
-          outcome: ["Strong conceptual clarity across all subjects", "A personalized and structured preparation approach", "Improved problem-solving ability and accuracy", "Consistent and measurable progress"],
+          customSections: [{ title: "Additional Programming and Problem-Solving Training", items: ["Java Programming", "Object-Oriented Programming Concepts", "Data Structures and Algorithms using Java", "Coding Practice", "Logical and Analytical Problem-Solving", "Algorithmic Thinking", "Practical Coding Assignments"] }],
+          features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — All major GATE DA subjects are covered comprehensively, with a focus on the official examination syllabus.", "Practice After Every Lecture — Each session is supported by practice assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with detailed explanations, helping students understand question patterns and examination expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help students revise efficiently closer to the examination.", "Java Programming and DSA — Structured learning of Java programming, Data Structures and Algorithms, with an emphasis on logical thinking, coding practice, and problem-solving.", "Dedicated Problem-Solving Practice — Regular coding exercises and assignments help students improve algorithmic thinking, coding efficiency, and confidence in solving problems of different difficulty levels."],
+          outcome: ["Strong conceptual clarity across GATE DA subjects", "Strong mathematical and statistical foundations", "Improved programming and coding skills", "Practical understanding of Java and DSA", "Understanding of Machine Learning and Artificial Intelligence concepts", "Enhanced logical and analytical thinking", "Improved problem-solving ability", "Familiarity with GATE DA examination patterns", "Better accuracy, speed, and time management", "Confidence in approaching and solving exam-level questions", "A structured and consistent preparation approach"],
+          refundPolicy: NO_REFUND_TEXT,
+        },
+      },
+      {
+        id: 110, tag: "GATE 2030", title: "GATE DA Core 2030",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-da-core-2030-v2.jpg",
+        link: "https://voujhg.courses.store/938454?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
+        description: "A comprehensive program designed for serious GATE Data Science and Artificial Intelligence (DA) 2030 aspirants who want a structured, consistent, and well-guided preparation experience.",
+        highlights: ["Complete Syllabus Coverage", "GATE PYQs with Detailed Solutions", "GATE Test Series is included in the course"],
+        price: "20,000", originalPrice: "0", discount: "0", color: "dark",
+        details: {
+          overview: "The course focuses on complete syllabus coverage through conceptual learning, regular practice, problem-solving, and exam-oriented guidance.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nGATE DA Core 2030 is designed to cover the entire GATE Data Science & Artificial Intelligence syllabus through a carefully structured learning process.\n\nEach subject is taught with emphasis on:\n• Strong conceptual understanding\n• Clarity in problem-solving\n• Alignment with GATE examination patterns\n• Mathematical and analytical thinking\n• Consistent learning and steady progress\n\nThe goal is not just syllabus coverage, but meaningful learning and steady progress throughout the preparation cycle.\n\nThe learning process is designed to be engaging, consistent, and easy to follow.",
+          format: ["Recorded lectures with topic-wise structured delivery", "Interactive doubt-solving sessions", "Continuous academic support through discussion forums", "Lecture notes provided after every class for revision", "Regular practice assignments and evaluation"],
+          whatYouLearn: ["Clear understanding of core Data Science and AI concepts", "Ability to approach and solve GATE-level problems confidently", "Strong mathematical and statistical foundations", "Improved programming and analytical skills", "Better accuracy, speed, and exam temperament", "A well-defined preparation flow from start to finish"],
+          daSubjects: ["Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming, Data Structures and Algorithms", "Database Management and Warehousing", "Machine Learning", "Artificial Intelligence"],
+          features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — All GATE DA subjects are covered comprehensively, with a focus on relevance to the GATE examination.", "Practice After Every Lecture — Each session is followed by assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with detailed explanations, helping students understand question patterns and examination expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help students revise efficiently closer to the examination."],
+          outcome: ["Strong conceptual clarity across GATE DA subjects", "Improved mathematical and statistical understanding", "Better programming and problem-solving abilities", "Familiarity with GATE DA examination patterns", "Confidence in solving exam-level questions", "Improved accuracy, speed, and time management", "A structured and consistent preparation approach"],
+          refundPolicy: NO_REFUND_TEXT,
+        },
+      },
+      { id: 111, ...CS_DA_CORE_2030 },
+      {
+        id: 112, tag: "CORE PLUS · GATE 2030", title: "GATE DA 2030 Core Plus",
+        subtitle: "Prof. Ravindrababu Ravula",
+        image: "/courses/gate-da-core-plus-2030-v2.jpg",
+        link: "https://voujhg.courses.store/938457?utm_source=other&utm_medium=tutor-course-referral&utm_campaign=course-overview-webapp",
+        description: "A comprehensive and enhanced preparation program designed for serious GATE Data Science and Artificial Intelligence (DA) 2030 aspirants who want a structured, consistent, and result-oriented preparation experience.",
+        highlights: ["Complete Syllabus Coverage", "GATE PYQs with Detailed Solutions", "GATE Test Series is included in the course"],
+        price: "25,000", originalPrice: "0", discount: "0", color: "dark",
+        details: {
+          overview: "The course focuses on complete syllabus coverage through conceptual learning, regular practice, problem-solving, and exam-oriented guidance.\n\nRecorded content will be available.\n\nGATE Test Series is included in the course.\n\nGATE DA Core Plus 2030 is designed to cover the entire GATE Data Science & Artificial Intelligence syllabus through a carefully structured learning process, supported by regular practice, continuous evaluation, and dedicated academic guidance.\n\nEach subject is taught with emphasis on:\n• Strong conceptual understanding\n• Clarity in problem-solving\n• Mathematical and analytical thinking\n• Alignment with GATE examination patterns\n• Consistent learning and steady progress\n\nThe goal is not just syllabus coverage, but meaningful learning and comprehensive preparation throughout the examination cycle.\n\nThe learning process is designed to be engaging, consistent, and easy to follow.",
+          format: ["Recorded lectures with topic-wise structured delivery", "Interactive doubt-solving sessions", "Continuous academic support through discussion forums", "Lecture notes provided after every class for revision", "Regular practice assignments and evaluation"],
+          whatYouLearn: ["Clear understanding of core Data Science and AI concepts", "Strong mathematical and statistical foundations", "Ability to approach and solve GATE-level problems confidently", "Improved programming and analytical skills", "Better accuracy, speed, and exam temperament", "A well-defined preparation strategy from start to finish"],
+          daSubjects: ["Verbal Aptitude", "Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Probability and Statistics", "Linear Algebra", "Calculus and Optimization", "Programming, Data Structures and Algorithms", "Database Management and Warehousing", "Machine Learning", "Artificial Intelligence"],
+          features: ["Structured Concept Delivery — Topics are taught in a logical sequence, ensuring continuity and depth of understanding.", "Complete Syllabus Coverage — All GATE DA subjects are covered comprehensively, with a focus on relevance to the GATE examination.", "Practice After Every Lecture — Each session is followed by assignments designed to reinforce concepts and improve application skills.", "GATE PYQs with Detailed Solutions — Previous Year Questions are discussed with detailed explanations, helping students understand question patterns and examination expectations.", "High-Quality Practice Sets — Curated questions provide additional exposure and strengthen problem-solving ability.", "Dedicated Doubt Resolution — Doubts are addressed through live sessions and ongoing discussion support.", "Revision Support — Compact and focused revision modules help students revise efficiently closer to the examination."],
+          outcome: ["Strong conceptual clarity across GATE DA subjects", "Improved mathematical and statistical understanding", "Better programming and problem-solving abilities", "Familiarity with GATE DA examination patterns", "Confidence in solving exam-level questions", "Improved accuracy, speed, and time management", "A structured and consistent preparation approach"],
+          refundPolicy: NO_REFUND_TEXT,
         },
       },
     ],
@@ -1567,10 +905,23 @@ const CATEGORIES = [
   // },
 ];
 
+/* A course without a store link is not shown anywhere on the page. */
+const VISIBLE_CATEGORIES = CATEGORIES.map((c) => ({ ...c, courses: c.courses.filter((course) => course.link) }));
+
+/* "All" tab: Featured and Test Series have one card each, so they share the
+   first row as two equal cards. Their own tabs still show them separately. */
+const ALL_TAB_CATEGORIES = VISIBLE_CATEGORIES
+  .filter((c) => c.key !== "testseries")
+  .map((c) => c.key === "featured"
+    ? { ...c, courses: [...c.courses, ...VISIBLE_CATEGORIES.find((t) => t.key === "testseries").courses] }
+    : c);
+
 /* Keep each category's count and the "Courses Offered" stat in sync
    with the actual data — no more hardcoded numbers to forget. */
-CATEGORIES.forEach((c) => { c.count = c.courses.length; });
-const TOTAL_COURSES = CATEGORIES.reduce((n, c) => n + c.courses.length, 0) + 5;
+VISIBLE_CATEGORIES.forEach((c) => { c.count = c.courses.length; });
+/* Unique store links (combos are listed in two tabs) + the 4 standalone
+   courses: Crack FAANG and 3 Udemy. */
+const TOTAL_COURSES = new Set(VISIBLE_CATEGORIES.flatMap((c) => c.courses.map((course) => course.link))).size + 4;
 
 const COURSE_STATS = [
   { value: String(TOTAL_COURSES), label: "Courses Offered", icon: "📚" },
@@ -1880,8 +1231,8 @@ function CourseModal({ course, onClose }) {
                 </div>
               ))}
 
-              {/* Academic Features (for non-super100 courses) */}
-              {d.features && !d.customSections && <DetailSection title="Course Features" items={d.features} />}
+              {/* Course Features */}
+              {d.features && <DetailSection title="Course Features" items={d.features} />}
 
               {/* What You Get */}
               <DetailSection title="What You Get" items={d.whatYouGet} />
@@ -1896,6 +1247,13 @@ function CourseModal({ course, onClose }) {
               {d.note && (
                 <div className="cp-modal-note">
                   <strong>{course.id === "super100" ? "Enrollment:" : "Note:"}</strong> {d.note}
+                </div>
+              )}
+
+              {/* Refund Policy */}
+              {d.refundPolicy && (
+                <div className="cp-modal-note">
+                  <strong>No Refund Policy:</strong> {d.refundPolicy}
                 </div>
               )}
             </>
@@ -1931,11 +1289,11 @@ export default function CoursesPage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const filters = ["All", ...CATEGORIES.map(c => c.label)];
+  const filters = ["All", ...VISIBLE_CATEGORIES.map(c => c.label)];
 
   const visibleCategories = activeFilter === "All"
-    ? CATEGORIES
-    : CATEGORIES.filter(c => c.label === activeFilter);
+    ? ALL_TAB_CATEGORIES
+    : VISIBLE_CATEGORIES.filter(c => c.label === activeFilter);
 
   return (
     <div className="cp-wrapper">
@@ -1980,7 +1338,7 @@ export default function CoursesPage() {
                 <div className="cp-hero-img-overlay">
                   <p className="cp-hero-img-title">World-Class<br />CS Education</p>
                   <div className="cp-hero-stat-box">
-                    <div className="cp-big-num">19</div>
+                    <div className="cp-big-num">{TOTAL_COURSES}</div>
                     <div className="cp-small-lbl">Courses<br />& Programs</div>
                   </div>
                 </div>
@@ -2033,72 +1391,6 @@ export default function CoursesPage() {
                     {f}
                   </button>
                 ))}
-              </div>
-            </div>
-          </div>
-
-          {/* ══════════════════════════════════════════
-              AI GENERALIST OS — 38-DAY BUILDER PROGRAM (full-width, top)
-          ══════════════════════════════════════════ */}
-          <div className="cp-faang-section cp-aios-section">
-            {/* Marquee */}
-            <div className="cp-faang-marquee">
-              <div className="cp-faang-marquee-track">
-                {[...Array(3)].map((_, i) => (
-                  <span key={i}>{AI_OS_COURSE.marqueeText}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="cp-faang-inner">
-              {/* Badge row */}
-              <div className="cp-faang-badges">
-                <span className="cp-faang-badge-new">🔥 NEW</span>
-                <span className="cp-aios-badge-live">● LIVE COHORT</span>
-                <span className="cp-faang-badge-tag">{AI_OS_COURSE.tag}</span>
-              </div>
-
-              <div className="cp-faang-card">
-                {/* Left — Image */}
-                <div className="cp-faang-img-wrap">
-                  <img src={`${AI_OS_COURSE.image}?v=1`} alt={AI_OS_COURSE.title} />
-                  <div className="cp-faang-img-glow" />
-                </div>
-
-                {/* Right — Content */}
-                <div className="cp-faang-content">
-                  <h2 className="cp-faang-title">{AI_OS_COURSE.title}</h2>
-                  <p className="cp-faang-subtitle">{AI_OS_COURSE.subtitle}</p>
-                  <p className="cp-faang-desc">{AI_OS_COURSE.description}</p>
-
-                  <div className="cp-faang-highlights">
-                    {AI_OS_COURSE.highlights.map((h, i) => (
-                      <div className="cp-faang-highlight" key={i}>
-                        <CheckIcon /> <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="cp-faang-companies">
-                    {AI_OS_COURSE.tools.map((t) => (
-                      <span key={t} className="cp-faang-company-chip">{t}</span>
-                    ))}
-                  </div>
-
-                  <div className="cp-faang-pricing">
-                    <span className="cp-faang-current-price">₹{AI_OS_COURSE.price}</span>
-                    <span className="cp-faang-gst">+ 18% GST</span>
-                  </div>
-
-                  <div className="cp-faang-actions">
-                    <Link to={AI_OS_COURSE.link} className="cp-faang-enroll-btn">
-                      <PlayIcon /> Enroll Now
-                    </Link>
-                    <button className="cp-faang-details-btn" onClick={() => setSelectedCourse(AI_OS_COURSE)}>
-                      View Details <ArrowIcon />
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
